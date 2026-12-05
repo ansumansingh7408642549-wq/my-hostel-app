@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anil Lodge - New Registration Portal (पंजीकरण पोर्टल)</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Lucide Icons (Local offline first with CDN fallback) -->
+    <script src="lucide.min.js"></script>
+    <script>if (!window.lucide) { document.write('<script src="https://unpkg.com/lucide@latest"><\/script>'); }</script>
+    <style>
+        .tab-active-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #2563eb) !important;
+            color: white !important;
+            border-color: rgba(255,255,255,0.2) !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+        }
+        .tab-tenant-active {
+            background: linear-gradient(135deg, var(--accent-emerald), #059669) !important;
+            color: white !important;
+            border-color: rgba(255,255,255,0.2) !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        /* 3D Floating Brand Header Animation */
+        @keyframes float3dBrand {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) scale(1);
+                filter: drop-shadow(0 15px 25px rgba(59, 130, 246, 0.5));
+            }
+            50% {
+                transform: translateY(-8px) rotateX(4deg) scale(1.03);
+                filter: drop-shadow(0 25px 35px rgba(16, 185, 129, 0.6));
+            }
+        }
+
+        /* Smooth Subtle Pulse Animations */
+        @keyframes pulseBlue {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+                transform: translateY(0px);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.65);
+                transform: translateY(-1px);
+            }
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+                transform: translateY(0px);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(16, 185, 129, 0.65);
+                transform: translateY(-1px);
+            }
+        }
+
+        .btn-pulse-blue {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+            color: white !important;
+            border: none !important;
+            animation: pulseBlue 4s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+        .btn-pulse-blue:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.7) !important;
+        }
+
+        .btn-pulse-green {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            color: white !important;
+            border: none !important;
+            animation: pulseGreen 4s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+        .btn-pulse-green:hover {
+            background: linear-gradient(135deg, #34d399, #10b981) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.7) !important;
+        }
+
+        .brand-heading-3d {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 40%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            display: inline-block;
+            animation: float3dBrand 4s ease-in-out infinite;
+        }
+
+        /* 3D Animated Glowing Border for Registration Box */
+        @keyframes border3DFlow {
+            0% {
+                border-color: rgba(59, 130, 246, 0.75);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 130, 246, 0.35);
+            }
+            50% {
+                border-color: rgba(16, 185, 129, 0.85);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.4);
+            }
+            100% {
+                border-color: rgba(59, 130, 246, 0.75);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 130, 246, 0.35);
+            }
+        }
+
+        .register-gateway-card {
+            border: 2px solid rgba(59, 130, 246, 0.4) !important;
+            animation: border3DFlow 6s infinite ease-in-out !important;
+            transition: all 0.3s ease !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.98));
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            backdrop-filter: blur(15px);
+        }
+
+        /* Hero Left Feature Pill Cards & Animations */
+        .hero-feature-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95));
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--accent-emerald) !important;
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25) !important;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(240, 253, 244, 0.98));
+        }
+
+        .hero-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        ::placeholder {
+            color: rgba(148, 163, 184, 0.55) !important;
+            font-size: 0.88rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .brand-heading-3d {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body data-page="landing">
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="landing-page-wrapper" style="min-height: 100vh; background: linear-gradient(135deg, rgba(241, 245, 249, 0.85), rgba(226, 232, 240, 0.9)); color: var(--text-primary);">
+        
+        <!-- Top Centered 3D Branding Header -->
+        <header class="landing-nav" style="padding: 2.2rem 1.5rem 1rem 1.5rem; text-align: center; max-width: 1300px; margin: 0 auto; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 6px;">
+                <div style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald)); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5);">
+                    <i data-lucide="user-plus" style="width: 28px; height: 28px;"></i>
+                </div>
+                <h1 class="brand-heading-3d" id="reg-brand-heading" style="margin: 0;">ANIL LODGE</h1>
+            </div>
+            <div style="font-size: 1.15rem; color: var(--accent-emerald); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px;">
+                नया यूजर रजिस्ट्रेशन पोर्टल (New Registration Gateway)
+            </div>
+            
+            <!-- Link to Login -->
+            <div style="margin-top: 6px;">
+                <a href="index.html" class="btn btn-outline btn-sm" style="border-radius: 20px; padding: 6px 16px; font-weight: 600; text-decoration: none;">
+                    🔑 पहले से अकाउंट है? सीधे लॉगिन करें (Go to Login)
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Registration Container -->
+        <main style="max-width: 1300px; margin: 0 auto; padding: 2.5rem 1.5rem;">
+            
+            <!-- Logged In Alert Banner (If already logged in) -->
+            <div id="reg-already-logged-in" style="display: none; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 2rem; text-align: center; color: #059669;">
+                <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;" id="reg-logged-in-user">
+                    🟢 आप अनिल लॉज में पहले से लॉगिन हैं!
+                </div>
+                <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px;">
+                    आप सीधे अपने डैशबोर्ड पर जा सकते हैं या नया रजिस्ट्रेशन कर सकते हैं।
+                </div>
+                <a href="javascript:void(0)" id="btn-reg-go-dashboard" class="btn btn-emerald btn-sm" style="font-weight: 700; text-decoration: none;">
+                    🚀 अपने डैशबोर्ड में प्रवेश करें (Dashboard)
+                </a>
+            </div>
+
+            <!-- Registration Grid -->
+            <div class="landing-hero-grid" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; margin-bottom: 4rem;">
+                
+                <!-- Left Content: Registration Info & Feature Pills -->
+                <div class="hero-left-content">
+                    <div class="hero-badge" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; color: var(--accent-blue); font-weight: 600; margin-bottom: 1.25rem;">
+                        <span class="status-dot green"></span>
+                        <span>प्रयागराज का नंबर-1 प्रीमियम बॉयज हॉस्टल</span>
+                    </div>
+
+                    <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; font-family: var(--font-heading);">
+                        <span id="reg-hero-hostel">अनिल लॉज</span> डिजिटल पोर्टल <br>
+                        <span style="background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">नया अकाउंट रजिस्ट्रेशन</span>
+                    </h1>
+
+                    <p style="font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 580px; line-height: 1.7;">
+                        यदि आप नए मकान मालिक (Owner) या नए किराएदार (Tenant) हैं, तो यहाँ अपनी आईडी एवं पासवर्ड सेट करके नया रजिस्ट्रेशन करें। रजिस्ट्रेशन के पश्चात आप सीधे लॉगिन कर सकते हैं।
+                    </p>
+
+                    <!-- Features Pill Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.25rem;">
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3);">
+                                <i data-lucide="shield-check" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">सुरक्षित पासवर्ड सुरक्षा</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">256-बिट डेटा सिक्योरिटी</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(59, 130, 246, 0.15); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                <i data-lucide="sparkles" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">तुरंत एक्टिवेशन</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">1-क्लिक रजिस्ट्रेशन</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(245, 158, 11, 0.15); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3);">
+                                <i data-lucide="user-check" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">मालिक एवं किराएदार रोल</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">अलग-अलग डैशबोर्ड अधिकार</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(139, 92, 246, 0.15); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.3);">
+                                <i data-lucide="key" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">आसान पासवर्ड रीसेट</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">24/7 रिकवरी विकल्प</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Hostel Stats Card -->
+                    <div class="hero-live-stats-card" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 16px; padding: 1.1rem 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); backdrop-filter: blur(10px);">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="status-dot green" style="width: 10px; height: 10px;"></span>
+                                <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase;">69 कमरे डिजिटल कनेक्टेड</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #d97706; font-weight: 700;">
+                                ⭐ 4.9 / 5.0 Rating
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span id="reg-owner-contact" style="font-size: 0.82rem; color: var(--text-secondary);">मकान मालिक: <strong>अनिल कुमार</strong> (+91 9621022039)</span>
+                            <span id="reg-owner-short-addr" style="font-size: 0.78rem; color: var(--accent-blue);">झलवा, प्रयागराज</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: 3D Animated Registration Gateway Card -->
+                <div id="register-section" class="card register-gateway-card">
+                    
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <div style="width: 54px; height: 54px; margin: 0 auto 12px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);">
+                            <i data-lucide="user-plus" style="width: 26px; height: 26px;"></i>
+                        </div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">नया पंजीकरण करें (Register)</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">अपनी भूमिका चुनकर रजिस्ट्रेशन करें (Owner / Tenant Registration)</p>
+                    </div>
+
+                    <!-- Role Selection Tabs -->
+                    <div class="btn-group btn-group-block" style="display: flex; gap: 8px; margin-bottom: 1.8rem; background: rgba(255,255,255,0.04); padding: 5px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1);">
+                        <button type="button" class="btn tab-active-btn" id="tab-register-owner" onclick="switchRegisterRole('owner')" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700; cursor: pointer;">
+                            <i data-lucide="user-cog" style="width: 18px; height: 18px; pointer-events: none;"></i> <span style="pointer-events: none;">मालिक (Owner)</span>
+                        </button>
+                        <button type="button" class="btn btn-filter" id="tab-register-tenant" onclick="switchRegisterRole('tenant')" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700; cursor: pointer;">
+                            <i data-lucide="users" style="width: 18px; height: 18px; pointer-events: none;"></i> <span style="pointer-events: none;">किराएदार (Tenant)</span>
+                        </button>
+                    </div>
+
+                    <!-- Owner Register Form -->
+                    <form id="form-register-owner" onsubmit="handleOwnerRegisterSubmit(event)">
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-owner-name" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">मालिक का नाम (Owner Name) *</label>
+                            <input type="text" class="form-control" id="register-owner-name" placeholder="उदा. अनिल कुमार" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-owner-phone" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">मोबाइल नंबर (Mobile Number) *</label>
+                            <input type="tel" class="form-control" id="register-owner-phone" placeholder="उदा. 9621022039" value="9621022039" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-owner-pass" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">पासवर्ड / पिन बनाएं (Create Password) *</label>
+                            <input type="password" class="form-control" id="register-owner-pass" placeholder="पासवर्ड लिखें" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.2rem;">
+                            <label for="register-owner-confirm" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">पासवर्ड की पुष्टि करें (Confirm Password) *</label>
+                            <input type="password" class="form-control" id="register-owner-confirm" placeholder="पुष्टि के लिए पुनः पासवर्ड लिखें" required style="padding: 12px 14px;">
+                        </div>
+                        <button type="submit" class="btn btn-pulse-blue btn-block" style="padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i data-lucide="user-check"></i> <span>Owner Account बनाएं (Register)</span>
+                        </button>
+                    </form>
+
+                    <!-- Tenant Register Form -->
+                    <form id="form-register-tenant" style="display: none;" onsubmit="handleTenantRegisterSubmit(event)">
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-tenant-id" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">किराएदार का नाम या कमरा नंबर (ID) *</label>
+                            <input type="text" class="form-control" id="register-tenant-id" placeholder="उदा. कमरा 104 या मदन लाल" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-tenant-phone" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">मोबाइल नंबर (Mobile Number) *</label>
+                            <input type="tel" class="form-control" id="register-tenant-phone" placeholder="उदा. 9876501234" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.9rem;">
+                            <label for="register-tenant-pass" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">पासवर्ड बनाएं (Create Password) *</label>
+                            <input type="password" class="form-control" id="register-tenant-pass" placeholder="नया पासवर्ड लिखें" required style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.2rem;">
+                            <label for="register-tenant-confirm" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; display: block; color: var(--text-primary);">पासवर्ड की पुष्टि करें (Confirm Password) *</label>
+                            <input type="password" class="form-control" id="register-tenant-confirm" placeholder="पुष्टि के लिए पुनः पासवर्ड लिखें" required style="padding: 12px 14px;">
+                        </div>
+                        <button type="submit" class="btn btn-pulse-green btn-block" style="padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i data-lucide="user-check"></i> <span>Tenant Account बनाएं (Register)</span>
+                        </button>
+                    </form>
+
+                    <!-- Already Registered Option -->
+                    <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; text-align: center;">
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">पहले से पंजीकृत / अकाउंट है?</span>
+                        <a href="index.html#login-section" style="font-size: 0.85rem; color: var(--accent-emerald); font-weight: 700; margin-left: 6px; text-decoration: underline;">
+                            🔑 यहाँ क्लिक करके सीधे लॉगिन करें
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer style="background: var(--bg-secondary); border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 1.5rem; text-align: center;">
+            <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <h3 id="reg-footer-hostel" style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary);">अनिल लॉज (Anil Lodge)</h3>
+                <p id="reg-footer-address" style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">देव प्रयागम कॉलोनी, झलवा, प्रयागराज डिवीजन, प्रयागराज, उत्तर प्रदेश 211015, इंडिया</p>
+                <p id="reg-footer-owner" style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">मकान मालिक: अनिल कुमार (+91 9621022039)</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

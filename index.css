@@ -1,0 +1,2377 @@
+/* ==========================================================================
+   ANIL LODGE HOSTEL MANAGEMENT SYSTEM - STYLING (index.css)
+   ========================================================================== */
+
+/* 1. Design System & Custom Properties */
+:root {
+    --bg-primary: #f1f5f9;       /* Light Slate background */
+    --bg-secondary: #ffffff;     /* Card/Sidebar background */
+    --bg-tertiary: #e2e8f0;      /* Inputs/Borders */
+    
+    --accent-emerald: #059669;   /* Emerald accent */
+    --accent-emerald-hover: #047857;
+    --accent-blue: #2563eb;      /* Blue accents */
+    
+    --text-primary: #0f172a;     /* Deep slate text */
+    --text-secondary: #334155;   /* Dark gray text */
+    --text-muted: #64748b;
+    
+    --status-vacant: #10b981;    /* Emerald green */
+    --status-occupied: #ef4444;  /* Red */
+    --status-maintenance: #f59e0b; /* Amber yellow */
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+    --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+#bg-3d-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.95;
+}
+
+/* 2. Global Resets & Defaults */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    outline: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* 3. Base Layout Structure */
+.app-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* 4. Sidebar Styles */
+.sidebar {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--bg-tertiary);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand-icon {
+    background: linear-gradient(135deg, var(--accent-emerald), var(--accent-blue));
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.brand-icon i {
+    width: 22px;
+    height: 22px;
+}
+
+.brand-text h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+}
+
+.brand-text span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-menu {
+    padding: 1.5rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.menu-item i {
+    width: 20px;
+    height: 20px;
+    transition: var(--transition);
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(59, 130, 246, 0.05) 100%);
+    border-left: 4px solid var(--accent-emerald);
+    color: var(--text-primary);
+    padding-left: calc(1rem - 4px);
+}
+
+.menu-item.active i {
+    color: var(--accent-emerald);
+}
+
+.sidebar-footer {
+    padding: 1.2rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.owner-quick-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.5rem;
+}
+
+.owner-avatar {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.owner-meta h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.owner-meta p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* 5. Main Content Styles */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1.5rem;
+}
+
+
+.header-title h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.header-title p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Buttons System */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent-emerald);
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-emerald-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.btn-danger {
+    background-color: var(--status-occupied);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+}
+
+.btn-emerald {
+    background-color: var(--accent-emerald);
+    color: white;
+}
+.btn-emerald:hover {
+    background-color: var(--accent-emerald-hover);
+    transform: translateY(-2px);
+}
+
+.btn-text {
+    background: transparent;
+    color: var(--accent-emerald);
+    padding: 0;
+}
+.btn-text:hover {
+    text-decoration: underline;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-xs {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+}
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Cards Design */
+.card {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding-bottom: 0.8rem;
+}
+
+.card-header h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    text-transform: uppercase;
+}
+
+.badge-info {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+}
+
+.badge-success {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--accent-emerald);
+}
+
+.badge-danger {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--status-occupied);
+}
+
+.badge-warning {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--status-maintenance);
+}
+
+/* Tab Panels Switching */
+.tab-panels-container {
+    flex: 1;
+}
+
+.tab-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. Panel 1: Overview Dashboard Layout */
+
+/* Horizontal Scrollable Stats Wrapper */
+.stats-scroll-wrapper {
+    position: relative;
+    margin-bottom: 1.8rem;
+    display: flex;
+    align-items: center;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 0.6rem 0.4rem 1.2rem 0.4rem;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+
+    /* Custom Sleek Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.4) var(--bg-secondary);
+}
+
+.stats-grid::-webkit-scrollbar {
+    height: 6px;
+}
+
+.stats-grid::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.stats-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+    border-radius: 10px;
+}
+
+.stats-scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-60%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0.95;
+}
+
+.stats-scroll-btn:hover {
+    background: var(--accent-blue);
+    color: #ffffff;
+    transform: translateY(-60%) scale(1.15);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.5);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.stats-scroll-btn.prev {
+    left: -16px;
+}
+
+.stats-scroll-btn.next {
+    right: -16px;
+}
+
+.stat-card {
+    flex: 0 0 250px;
+    min-width: 240px;
+    scroll-snap-align: start;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.9));
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    animation: statCardFadeIn 0.5s ease-out forwards;
+}
+
+@keyframes statCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-blue), var(--accent-emerald), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35), 0 0 18px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(4deg);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.stat-icon i {
+    width: 24px;
+    height: 24px;
+}
+
+.icon-blue { background-color: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
+.icon-red { background-color: rgba(239, 68, 68, 0.1); color: var(--status-occupied); }
+.icon-green { background-color: rgba(16, 185, 129, 0.1); color: var(--status-vacant); }
+.icon-purple { background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.icon-emerald { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+.icon-amber { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 2px 0;
+    color: var(--text-primary);
+}
+
+.stat-subtext {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.dashboard-details-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Micro Grid Floor-wise Preview in Dashboard */
+.status-legends {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+}
+
+.bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.bullet.vacant { background-color: var(--status-vacant); }
+.bullet.occupied { background-color: var(--status-occupied); }
+.bullet.maintenance { background-color: var(--status-maintenance); }
+
+.mini-grid-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0.5rem 0;
+}
+
+.mini-floor-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mini-floor-label {
+    width: 65px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 6px;
+    border-radius: 6px;
+    text-align: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mini-floor-rooms {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    flex-grow: 1;
+}
+
+.mini-room-icon {
+    aspect-ratio: 1.25;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.mini-room-icon:hover {
+    transform: translateY(-3px) scale(1.2);
+    z-index: 5;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.mini-room-icon.vacant { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+.mini-room-icon.occupied { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+.mini-room-icon.maintenance { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+
+/* Rent Config / Categories list */
+.room-type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.room-type-item {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+}
+
+.type-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.badge-small { background-color: rgba(59, 130, 246, 0.1); color: var(--accent-blue); }
+.badge-single { background-color: rgba(16, 185, 129, 0.1); color: var(--status-vacant); }
+.badge-double { background-color: rgba(139, 92, 246, 0.1); color: #a78bfa; }
+
+.type-rent {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.type-desc {
+    grid-column: span 2;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Recent Activity Logs List */
+.scrollable-body {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.6rem 0.8rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    border-left: 3px solid var(--accent-blue);
+}
+
+.activity-item.success { border-left-color: var(--status-vacant); }
+.activity-item.danger { border-left-color: var(--status-occupied); }
+.activity-item.warning { border-left-color: var(--status-maintenance); }
+
+.activity-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.activity-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 1.5rem 0;
+    font-style: italic;
+}
+
+/* 7. Panel 2: Building Layout & Room Grid */
+.filter-bar {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.btn-group {
+    display: flex;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    width: fit-content;
+}
+
+.btn-filter {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-filter.active {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-control {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    padding: 0.5rem 0.8rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+.select-filter {
+    min-width: 140px;
+    height: 38px;
+}
+
+/* Building Grid Structure - Stacking Floors */
+/* Building Grid Structure - Stacking Floors */
+.building-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.building-floors {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; /* Distinct clean gap between each floor section */
+}
+
+.floor-row {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.96));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.5rem;
+    transition: all 0.35s ease;
+}
+
+.floor-row:hover {
+    border-color: rgba(59, 130, 246, 0.25);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.floor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding-bottom: 0.75rem;
+}
+
+.floor-header h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.floor-header h3 span {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.floor-rooms {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.25rem;
+    padding: 0.5rem 0.25rem 1rem 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.4) var(--bg-secondary);
+}
+
+.floor-rooms::-webkit-scrollbar {
+    height: 6px;
+}
+.floor-rooms::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+    border-radius: var(--radius-sm);
+}
+
+/* 3D Room Card Styles & Dynamic Hover Animations */
+.room-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.9));
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    min-width: 155px;
+    flex: 0 0 auto;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 6px 16px rgba(0, 0, 0, 0.06);
+    transform-style: preserve-3d;
+    perspective: 800px;
+}
+
+.room-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.room-card.vacant::after {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.6);
+}
+
+.room-card.occupied::after {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.6);
+}
+
+.room-card.maintenance::after {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.6);
+}
+
+/* 3D Dynamic Hover Transformation & Neon Glow */
+.room-card:hover {
+    transform: translateY(-8px) scale(1.05) rotateX(4deg);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.25);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.room-card:hover::after {
+    height: 6px;
+}
+
+.room-card.vacant:hover {
+    border-color: rgba(16, 185, 129, 0.7);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(16, 185, 129, 0.35);
+}
+
+.room-card.occupied:hover {
+    border-color: rgba(239, 68, 68, 0.7);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(239, 68, 68, 0.35);
+}
+
+.room-card.maintenance:hover {
+    border-color: rgba(245, 158, 11, 0.7);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 158, 11, 0.35);
+}
+
+.room-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.room-number {
+    font-family: var(--font-heading);
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.room-card:hover .room-number {
+    transform: scale(1.08);
+}
+
+.room-badge {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.room-tenant-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+    margin-top: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.room-details-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.room-rent-display {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.status-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.status-text.vacant { background: rgba(16, 185, 129, 0.15); color: var(--status-vacant); }
+.status-text.occupied { background: rgba(239, 68, 68, 0.15); color: var(--status-occupied); }
+.status-text.maintenance { background: rgba(245, 158, 11, 0.15); color: var(--status-maintenance); }
+
+/* 8. Panel 3: Tenants Directory Table */
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    width: 18px;
+    height: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--accent-emerald);
+}
+
+.table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th, .data-table td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-table th {
+    background-color: rgba(255, 255, 255, 0.02);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.data-table tbody tr {
+    transition: var(--transition);
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+.data-table td {
+    color: var(--text-primary);
+}
+
+.text-center { text-align: center; }
+.py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.text-muted { color: var(--text-muted); }
+.text-green { color: var(--status-vacant); }
+
+.small-text th, .small-text td {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* 9. Panel 4: Fees and Deposits */
+.payments-split-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1.7fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+.payment-left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+textarea.form-control {
+    resize: none;
+    font-family: var(--font-body);
+}
+
+/* 10. Panel 5: Admin Profile Layout */
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.admin-profile-view {
+    display: flex;
+    gap: 1.8rem;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.admin-avatar-lg {
+    background: linear-gradient(135deg, var(--accent-emerald), var(--accent-blue));
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: white;
+    box-shadow: var(--shadow-lg);
+    flex-shrink: 0;
+}
+
+.admin-info-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.info-group {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 8px;
+}
+
+.info-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-group .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.info-group .value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.backup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.backup-actions .description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.file-label {
+    margin-bottom: 0;
+}
+
+/* 11. Modals Overlay Style */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-dialog {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 520px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+    color: var(--text-primary);
+}
+
+.modal-backdrop.show .modal-dialog {
+    transform: scale(1);
+}
+
+.modal-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    font-size: 1.6rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Room Details Specific Styles inside modal */
+.room-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+}
+
+.room-status-banner.vacant { background-color: rgba(16, 185, 129, 0.12); color: var(--status-vacant); }
+.room-status-banner.occupied { background-color: rgba(239, 68, 68, 0.12); color: var(--status-occupied); }
+.room-status-banner.maintenance { background-color: rgba(245, 158, 11, 0.12); color: var(--status-maintenance); }
+
+.detail-section {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.detail-section h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.p-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.p-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.profile-address {
+    grid-column: span 2;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 8px;
+}
+
+.p-value-desc {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.payment-status-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.payment-status-info h4 {
+    margin-bottom: 4px !important;
+}
+
+.payment-status-badge {
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.payment-status-badge.paid { background-color: rgba(16, 185, 129, 0.15); color: var(--status-vacant); }
+.payment-status-badge.pending { background-color: rgba(239, 68, 68, 0.15); color: var(--status-occupied); }
+
+.modal-actions-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.modal-actions-bar button {
+    flex: 1;
+}
+
+.room-maintenance-switch {
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.switch-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Receipt styles */
+.modal-receipt {
+    max-width: 420px;
+}
+
+.no-border {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+.receipt-body {
+    background-color: white;
+    color: #1e293b;
+    border-radius: var(--radius-md);
+    padding: 1.8rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+}
+
+.receipt-header h2 {
+    color: #0f172a;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.receipt-header p {
+    font-size: 0.8rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.receipt-address {
+    font-size: 0.75rem !important;
+    color: #64748b !important;
+    margin-top: 2px;
+}
+
+.receipt-divider {
+    border-top: 2px dashed #cbd5e1;
+    margin: 1.2rem 0;
+}
+
+.receipt-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.receipt-row span {
+    color: #64748b;
+}
+
+.receipt-row strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.receipt-amount-block {
+    text-align: center;
+    background-color: #f1f5f9;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+}
+
+.receipt-amount-block span {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.receipt-amount-block h2 {
+    color: #10b981;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 4px;
+}
+
+.receipt-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 1rem;
+}
+
+.signature-line {
+    margin-top: 2.2rem;
+    text-align: right;
+    border-top: 1px solid #cbd5e1;
+    display: inline-block;
+    padding-top: 4px;
+    float: right;
+    width: 140px;
+    font-style: italic;
+}
+
+/* 12. Responsive Design */
+@media (max-width: 992px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        display: none; /* In a real product we would make a hamburger menu. Here we will keep it simple or allow dashboard tabs to behave well */
+    }
+    
+    .payments-split-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .dashboard-details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .header-actions {
+        width: 100%;
+    }
+    
+    .header-actions button {
+        flex: 1;
+    }
+    
+    .mini-grid-preview {
+        grid-template-columns: repeat(23, 1fr);
+    }
+}
+
+/* 13. Print Media Styling (Specifically for Receipts) */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #receipt-print-area, #receipt-print-area * {
+        visibility: visible;
+    }
+    #receipt-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: white !important;
+        color: black !important;
+    }
+    .modal-backdrop, .modal-dialog, .modal-footer {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* 14. Additional Enhancement Styles */
+.owner-quick-info:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.room-photo-container {
+    border: 2px dashed var(--bg-tertiary);
+    background-color: rgba(0, 0, 0, 0.15);
+    transition: var(--transition);
+}
+
+.room-photo-container:hover {
+    border-color: var(--text-muted);
+}
+
+.qr-code-wrapper {
+    background-color: white;
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+#owner-qr-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #0f172a !important; /* Force dark background for the QR code container in dark theme */
+    border: 2px dashed var(--bg-tertiary);
+}
+
+/* Photo Gallery Thumbnail Styles */
+.gallery-thumb-wrapper {
+    position: relative;
+    aspect-ratio: 1.2;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--bg-tertiary);
+    overflow: hidden;
+    cursor: pointer;
+    background-color: rgba(0,0,0,0.3);
+    transition: var(--transition);
+}
+
+.gallery-thumb-wrapper:hover {
+    border-color: var(--text-secondary);
+}
+
+.gallery-thumb-wrapper.active {
+    border-color: var(--accent-emerald);
+    box-shadow: var(--shadow-glow);
+}
+
+.gallery-thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumb-delete-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(239, 68, 68, 0.85);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.gallery-thumb-wrapper:hover .gallery-thumb-delete-btn {
+    opacity: 1;
+}
+
+.gallery-thumb-delete-btn:hover {
+    background: #dc2626;
+    transform: scale(1.15);
+}
+
+/* Inner zoom support (Hover Magnifier) */
+.room-photo-container {
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+    border-radius: var(--radius-md);
+    background-color: rgba(0,0,0,0.3);
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.room-photo-container img {
+    transition: transform 0.15s ease-out;
+    transform-origin: center center;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Preserves aspect ratio completely, no cropping */
+}
+
+/* Floating Zoom Buttons style */
+.zoom-controls-overlay button {
+    transition: var(--transition);
+    border-radius: 4px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.zoom-controls-overlay button:active {
+    transform: scale(0.9);
+}
+
+/* ==========================================================================
+   15. 3D Holographic Cylinder Photo Gallery
+   ========================================================================== */
+.gallery-3d-card {
+    padding: 0;
+    overflow: visible; /* Allows the title and stage components to render properly */
+    position: relative;
+    margin-bottom: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gallery-3d-title {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 28px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 40;
+    transition: var(--transition);
+}
+
+/* Corner plus control button */
+.btn-gallery-3d-control {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 990;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-gallery-3d-control i,
+.btn-gallery-3d-control svg {
+    pointer-events: none;
+}
+
+.btn-gallery-3d-control:hover {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    transform: scale(1.1) rotate(90deg);
+    color: white;
+}
+
+.btn-gallery-3d-control:active {
+    transform: scale(0.95);
+}
+
+/* 3D Stage Wrapper */
+.gallery-3d-stage-wrapper {
+    width: 100%;
+    height: 290px;
+    background-color: var(--bg-secondary);
+    background-image: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: ambientPulse 8s ease infinite;
+}
+
+@keyframes ambientPulse {
+    0%, 100% {
+        background-image: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.12) 0%, transparent 60%);
+    }
+    50% {
+        background-image: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+    }
+}
+
+/* 3D Grid Floor Background Animation */
+.gallery-3d-grid-floor {
+    position: absolute;
+    bottom: -40px;
+    left: -50%;
+    width: 200%;
+    height: 200px;
+    background-image: 
+        linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center bottom;
+    transform: rotateX(80deg) translateZ(-40px);
+    transform-origin: center bottom;
+    opacity: 0.55;
+    animation: scrollGrid 15s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes scrollGrid {
+    from {
+        background-position: center 0px;
+    }
+    to {
+        background-position: center 500px;
+    }
+}
+
+/* 3D Stage setup with perspective */
+.gallery-3d-stage {
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* 3D Cylinder Ring */
+.gallery-3d-ring {
+    width: 240px;
+    height: 160px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 3D Slide Cards */
+.slide-3d {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.85), 
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    border: 5px solid rgba(255, 255, 255, 0.15);
+    backface-visibility: visible;
+    transition: border-color 0.4s, box-shadow 0.4s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+}
+
+/* Vignette overlay on slides */
+.slide-3d::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s;
+}
+
+.slide-3d.active::after {
+    opacity: 0.25;
+}
+
+.slide-3d.active {
+    border-color: var(--accent-emerald);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.95), 
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+        0 0 35px rgba(16, 185, 129, 0.45);
+}
+
+.slide-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* 3D Navigation Arrows */
+.nav-3d-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition);
+}
+
+.nav-3d-btn:hover {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.nav-3d-btn.prev {
+    left: 20px;
+}
+
+.nav-3d-btn.next {
+    right: 20px;
+}
+
+/* Dynamic Ambient Glow behind active 3D slide */
+.slide-3d-glow {
+    position: absolute;
+    width: 220px;
+    height: 160px;
+    background-color: var(--accent-emerald);
+    opacity: 0.15;
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: 1;
+    transition: background-color 0.8s ease;
+}
+
+/* Fallback card if empty */
+.gallery-3d-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.gallery-3d-placeholder i {
+    width: 44px;
+    height: 44px;
+    color: var(--accent-emerald);
+    opacity: 0.8;
+}
+
+.gallery-3d-placeholder h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.gallery-3d-placeholder p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    max-width: 360px;
+    margin: 0;
+}
+
+/* 3D Gallery controls bar */
+.gallery-3d-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+    z-index: 10;
+}
+
+.gallery-3d-counter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gallery-3d-counter span {
+    color: var(--accent-emerald);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+.gallery-3d-mid-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-3d-play-pause {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent-emerald);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-3d-play-pause:hover {
+    background: var(--accent-emerald);
+    color: white;
+    transform: scale(1.1);
+}
+
+.btn-3d-play-pause i,
+.btn-3d-play-pause svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.gallery-3d-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.gallery-3d-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gallery-3d-actions button i,
+.gallery-3d-actions button svg {
+    pointer-events: none;
+}
+
+/* Media Query for small screens */
+@media (max-width: 600px) {
+    .gallery-3d-controls-bar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+    .gallery-3d-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .gallery-3d-actions button span {
+        display: none; /* Hide text on mobile and show only icons */
+    }
+    .gallery-3d-actions button {
+        padding: 6px 10px;
+    }
+}
+
+/* 3D Gallery Manager Modal Styles */
+.modal-gallery-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 5px;
+    padding-bottom: 10px;
+}
+
+.modal-gallery-item-3d {
+    position: relative;
+    aspect-ratio: 1.35;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--bg-secondary);
+}
+
+.modal-gallery-item-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-gallery-actions-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 5;
+}
+
+.modal-gallery-item-3d:hover .modal-gallery-actions-3d {
+    opacity: 1;
+}
+
+.modal-gallery-btn-3d {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-gallery-btn-3d.edit {
+    background-color: var(--accent-blue);
+}
+
+.modal-gallery-btn-3d.edit:hover {
+    background-color: #2563eb;
+    transform: scale(1.1);
+}
+
+.modal-gallery-btn-3d.delete {
+    background-color: #ef4444;
+}
+
+.modal-gallery-btn-3d.delete:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+}
+
+/* Upload Card in Modal */
+.modal-gallery-upload-card-3d {
+    aspect-ratio: 1.35;
+    border-radius: var(--radius-md);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-secondary);
+}
+
+.modal-gallery-upload-card-3d:hover {
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.modal-gallery-upload-card-3d i {
+    width: 24px;
+    height: 24px;
+}
+
+.modal-gallery-upload-card-3d span {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.zoom-controls-overlay button:active {
+    transform: scale(0.9);
+}
+
+
+
+/* Modal Gallery Grid layout (for Managing Photos) */
+.modal-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 5px;
+    padding-bottom: 10px;
+}
+
+.modal-gallery-item {
+    position: relative;
+    aspect-ratio: 1.35;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid var(--bg-tertiary);
+    background-color: rgba(0,0,0,0.3);
+    transition: var(--transition);
+}
+
+.modal-gallery-item:hover {
+    border-color: var(--accent-emerald);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.modal-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-gallery-edit-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(59, 130, 246, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    z-index: 5;
+}
+
+.modal-gallery-edit-btn:hover {
+    background-color: #2563eb;
+    transform: scale(1.15);
+}
+
+.modal-gallery-del {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 5;
+    line-height: 1;
+}
+
+.modal-gallery-del:hover {
+    background-color: #dc2626;
+    transform: scale(1.15);
+}
+
+/* Responsiveness support */
+@media (max-width: 768px) {
+    .modal-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 3D Gallery Mobile adjustments */
+    .gallery-3d-stage-wrapper {
+        height: 230px;
+    }
+    
+    .gallery-3d-ring {
+        width: 150px;
+        height: 105px;
+    }
+    
+    .nav-3d-btn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .nav-3d-btn.prev {
+        left: 10px;
+    }
+    
+    .nav-3d-btn.next {
+        right: 10px;
+    }
+
+    .modal-gallery-grid-3d {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+

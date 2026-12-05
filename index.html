@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anil Lodge - Hostel Portal & Login Gateway</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Lucide Icons (Local offline first with CDN fallback) -->
+    <script src="lucide.min.js"></script>
+    <script>if (!window.lucide) { document.write('<script src="https://unpkg.com/lucide@latest"><\/script>'); }</script>
+    <style>
+        .tab-active-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #2563eb) !important;
+            color: white !important;
+            border-color: rgba(255,255,255,0.2) !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+        }
+        .tab-tenant-active {
+            background: linear-gradient(135deg, var(--accent-emerald), #059669) !important;
+            color: white !important;
+            border-color: rgba(255,255,255,0.2) !important;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+        }
+        .login-gateway-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .login-gateway-card.highlight-focus {
+            transform: scale(1.02);
+            border-color: var(--accent-emerald) !important;
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.5) !important;
+        }
+
+        /* 3D Floating Brand Header Animation */
+        @keyframes float3dBrand {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) scale(1);
+                filter: drop-shadow(0 15px 25px rgba(59, 130, 246, 0.5));
+            }
+            50% {
+                transform: translateY(-8px) rotateX(4deg) scale(1.03);
+                filter: drop-shadow(0 25px 35px rgba(16, 185, 129, 0.6));
+            }
+        }
+
+        /* Smooth Subtle Pulse Animations (No Harsh Flickering) */
+        @keyframes pulseBlue {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+                transform: translateY(0px);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.65);
+                transform: translateY(-1px);
+            }
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+                transform: translateY(0px);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(16, 185, 129, 0.65);
+                transform: translateY(-1px);
+            }
+        }
+
+        .btn-pulse-blue {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+            color: white !important;
+            border: none !important;
+            animation: pulseBlue 4s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+        .btn-pulse-blue:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.7) !important;
+        }
+
+        .btn-pulse-green {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            color: white !important;
+            border: none !important;
+            animation: pulseGreen 4s infinite ease-in-out;
+            transition: all 0.3s ease;
+        }
+        .btn-pulse-green:hover {
+            background: linear-gradient(135deg, #34d399, #10b981) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.7) !important;
+        }
+
+        .brand-heading-3d {
+            font-size: 3.8rem;
+            font-weight: 900;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 40%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+            display: inline-block;
+            animation: float3dBrand 4s ease-in-out infinite;
+        }
+
+        /* 3D Animated Glowing Border for Login Card Box */
+        @keyframes border3DFlow {
+            0% {
+                border-color: rgba(59, 130, 246, 0.75);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 130, 246, 0.35);
+            }
+            50% {
+                border-color: rgba(16, 185, 129, 0.85);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.4);
+            }
+            100% {
+                border-color: rgba(59, 130, 246, 0.75);
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 130, 246, 0.35);
+            }
+        }
+
+        .login-gateway-card {
+            border: 2px solid rgba(59, 130, 246, 0.6) !important;
+            animation: border3DFlow 6s infinite ease-in-out !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Hero Left Feature Pill Cards & Animations */
+        .hero-feature-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95));
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--accent-emerald) !important;
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25) !important;
+            background: linear-gradient(135deg, rgba(240, 253, 250, 0.95), rgba(255, 255, 255, 0.98));
+        }
+
+        .hero-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        ::placeholder {
+            color: rgba(100, 116, 139, 0.7) !important;
+            font-size: 0.86rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .brand-heading-3d {
+                font-size: 2.6rem;
+            }
+        }
+    </style>
+</head>
+<body data-page="landing">
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="landing-page-wrapper" style="min-height: 100vh; background: linear-gradient(135deg, rgba(241, 245, 249, 0.85), rgba(226, 232, 240, 0.9)); color: var(--text-primary);">
+        
+        <!-- Top Centered 3D Branding Header -->
+        <header class="landing-nav" style="padding: 2.5rem 1.5rem 1rem 1.5rem; text-align: center; max-width: 1300px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <div style="display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 6px;">
+                <div style="width: 52px; height: 52px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald)); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5);">
+                    <i data-lucide="home" style="width: 28px; height: 28px;"></i>
+                </div>
+                <h1 class="brand-heading-3d" style="margin: 0;">ANIL LODGE</h1>
+            </div>
+            <div style="font-size: 1.1rem; color: var(--accent-emerald); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+                अनिल लॉज हॉस्टल मैनेजमेंट पोर्टल
+            </div>
+        </header>
+
+        <!-- Main Hero & Gateway Container -->
+        <main style="max-width: 1300px; margin: 0 auto; padding: 2.5rem 1.5rem;">
+            
+            <!-- Hero Banner Grid -->
+            <div class="landing-hero-grid" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; margin-bottom: 4rem;">
+                
+                <!-- Hero Text, Features & Live Stats -->
+                <div class="hero-left-content">
+                    <div class="hero-badge" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; color: var(--accent-blue); font-weight: 600; margin-bottom: 1.25rem;">
+                        <span class="status-dot green"></span>
+                        <span>प्रयागराज का नंबर-1 प्रीमियम बॉयज हॉस्टल</span>
+                    </div>
+
+                    <h1 style="font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; font-family: var(--font-heading);">
+                        सुरक्षित, शांत व आधुनिक <br>
+                        <span style="background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">अनिल लॉज प्रबंधन पोर्टल</span>
+                    </h1>
+
+                    <p style="font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 580px; line-height: 1.7;">
+                        अनिल कुमार द्वारा संचालित अनिल लॉज में आपका स्वागत है। मकान मालिक (Owner) और किराएदारों (Tenants) के लिए संपूर्ण डिजिटल पोर्टल — 69 कमरों की निगरानी, ऑनलाइन किराया रसीदें और 24x7 सहायता।
+                    </p>
+
+                    <!-- Features Pill Grid (Placed back right under paragraph) -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.25rem;">
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3);">
+                                <i data-lucide="sparkles" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">शुद्ध एवं शांत वातावरण</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">ताज़ा फ्रेश एनवायरनमेंट</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(59, 130, 246, 0.15); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                <i data-lucide="shield-check" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">24x7 CCTV व सुरक्षा</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">सुरक्षित एवं शांत परिसर</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(245, 158, 11, 0.15); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3);">
+                                <i data-lucide="droplet" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">शुद्ध शीतल जल की व्यवस्था</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">24/7 शुद्ध शीतल पेय जल</p>
+                            </div>
+                        </div>
+                        <div class="hero-feature-card">
+                            <div class="hero-feature-icon" style="background: rgba(139, 92, 246, 0.15); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.3);">
+                                <i data-lucide="file-text" style="width: 22px; height: 22px;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">डिजिटल किराया रसीदें</h4>
+                                <p style="font-size: 0.76rem; color: var(--text-muted); margin: 0;">1-क्लिक रसीद डाउनलोड</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Hostel Stats & Emergency Contact Banner (New Bottom Premium UI Element) -->
+                    <div class="hero-live-stats-card" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 16px; padding: 1.1rem 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); backdrop-filter: blur(10px); position: relative; overflow: hidden;">
+                        <!-- Top Row: Status Dot & Rating -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="status-dot green" style="width: 10px; height: 10px;"></span>
+                                <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-emerald); text-transform: uppercase; letter-spacing: 0.5px;">69 कमरे लाइव कनेक्टेड</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #d97706; font-weight: 700; background: rgba(245, 158, 11, 0.12); padding: 3px 10px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.25);">
+                                <i data-lucide="star" style="width: 14px; height: 14px; fill: #fbbf24;"></i> <span>4.9 / 5.0 (छात्रों की रेटिंग)</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats Grid -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;">
+                            <div style="background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.05);">
+                                <div style="font-size: 1.1rem; font-weight: 800; color: #2563eb;">69</div>
+                                <div style="font-size: 0.72rem; color: var(--text-muted);">कुल कमरे</div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.05);">
+                                <div style="font-size: 1.1rem; font-weight: 800; color: #059669;">24x7</div>
+                                <div style="font-size: 0.72rem; color: var(--text-muted);">पावर व वाटर</div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.03); padding: 8px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.05);">
+                                <div style="font-size: 1.1rem; font-weight: 800; color: #7c3aed;">100%</div>
+                                <div style="font-size: 0.72rem; color: var(--text-muted);">सुरक्षित परिसर</div>
+                            </div>
+                        </div>
+
+                        <!-- Owner Contact Pill -->
+                        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald)); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; font-weight: 800;">
+                                    AK
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">अनिल कुमार (मकान मालिक)</div>
+                                    <div style="font-size: 0.72rem; color: var(--accent-emerald);">झलवा, प्रयागराज</div>
+                                </div>
+                            </div>
+                            <a href="tel:9621022039" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; text-decoration: none; transition: all 0.2s ease;">
+                                <i data-lucide="phone-call" style="width: 14px; height: 14px;"></i> <span>9621022039</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Dual-Role Login Gateway Card -->
+                <div id="login-section" class="card login-gateway-card" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.98)); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.08); backdrop-filter: blur(15px);">
+                    
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <div style="width: 54px; height: 54px; margin: 0 auto 12px; background: linear-gradient(135deg, var(--accent-blue), var(--accent-emerald)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4);">
+                            <i data-lucide="key-round" style="width: 26px; height: 26px;"></i>
+                        </div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">पोर्टल में प्रवेश करें</h2>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">अपनी भूमिका चुनकर लॉगिन करें (Owner / Tenant Login)</p>
+                    </div>
+
+                    <!-- Role Selection Tabs -->
+                    <div class="btn-group btn-group-block" style="display: flex; gap: 8px; margin-bottom: 1.8rem; background: rgba(255,255,255,0.04); padding: 5px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.1);">
+                        <button type="button" class="btn tab-active-btn" id="tab-gateway-owner" onclick="switchLoginRole('owner')" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700; cursor: pointer;">
+                            <i data-lucide="user-cog" style="width: 18px; height: 18px; pointer-events: none;"></i> <span style="pointer-events: none;">मालिक (Owner)</span>
+                        </button>
+                        <button type="button" class="btn btn-filter" id="tab-gateway-tenant" onclick="switchLoginRole('tenant')" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700; cursor: pointer;">
+                            <i data-lucide="users" style="width: 18px; height: 18px; pointer-events: none;"></i> <span style="pointer-events: none;">किराएदार (Tenant)</span>
+                        </button>
+                    </div>
+
+                    <!-- Owner Login Form -->
+                    <form id="form-gateway-owner" onsubmit="loginAsOwnerDirect(event); return false;">
+                        <!-- Wrong Password / Error Notice Banner -->
+                        <div id="login-notice-owner" style="display: none; background: #fee2e2; border: 1.5px solid #ef4444; border-radius: 10px; padding: 10px 14px; margin-bottom: 1rem; color: #991b1b; font-size: 0.9rem; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);">
+                            <i data-lucide="alert-triangle" style="width:18px; height:18px; vertical-align: middle; margin-right:6px; color: #dc2626;"></i>
+                            <span id="login-notice-owner-text">गलत पासवर्ड! कृपया पुनः प्रयास करें।</span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="gateway-owner-id" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">मालिक का नाम / आईडी (ID)</label>
+                            <input type="text" class="form-control" id="gateway-owner-id" placeholder="उदा. अनिल कुमार" style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <label for="gateway-owner-pass" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">पासवर्ड / पिन (Password)</label>
+                            <input type="password" class="form-control" id="gateway-owner-pass" placeholder="पासवर्ड (Default: 1234)" style="padding: 12px 14px;">
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
+                            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; user-select: none;">
+                                <input type="checkbox" id="remember-owner-creds" checked style="accent-color: var(--accent-blue); width: 16px; height: 16px; cursor: pointer;">
+                                <span>आईडी और पासवर्ड सेव रखें (Auto-fill)</span>
+                            </label>
+                            <a href="javascript:void(0)" onclick="openModal('modal-forgot-password')" style="font-size: 0.8rem; color: var(--accent-blue); text-decoration: underline; cursor: pointer;">
+                                🔑 पासवर्ड भूल गए? / बदलें
+                            </a>
+                        </div>
+
+                        <button type="button" onclick="loginAsOwnerDirect(event)" class="btn btn-pulse-blue btn-block" style="padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i data-lucide="shield-check"></i> <span>Owner Login (ओनर लॉगिन)</span>
+                        </button>
+                    </form>
+
+                    <!-- Tenant Login Form -->
+                    <form id="form-gateway-tenant" style="display: none;" onsubmit="loginAsTenantDirect(event); return false;">
+                        <!-- Wrong Password / Error Notice Banner -->
+                        <div id="login-notice-tenant" style="display: none; background: #fee2e2; border: 1.5px solid #ef4444; border-radius: 10px; padding: 10px 14px; margin-bottom: 1rem; color: #991b1b; font-size: 0.9rem; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);">
+                            <i data-lucide="alert-triangle" style="width:18px; height:18px; vertical-align: middle; margin-right:6px; color: #dc2626;"></i>
+                            <span id="login-notice-tenant-text">गलत पासवर्ड! कृपया पुनः प्रयास करें।</span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="gateway-tenant-id" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">किराएदार का नाम / कमरा नंबर (ID)</label>
+                            <input type="text" class="form-control" id="gateway-tenant-id" placeholder="उदा. कमरा 104 या मदन लाल" style="padding: 12px 14px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <label for="gateway-tenant-pass" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">पासवर्ड (Password)</label>
+                            <input type="password" class="form-control" id="gateway-tenant-pass" placeholder="पासवर्ड (Default: 1234)" style="padding: 12px 14px;">
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px;">
+                            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; user-select: none;">
+                                <input type="checkbox" id="remember-tenant-creds" checked style="accent-color: var(--accent-emerald); width: 16px; height: 16px; cursor: pointer;">
+                                <span>आईडी और पासवर्ड सेव रखें (Auto-fill)</span>
+                            </label>
+                            <a href="javascript:void(0)" onclick="openModal('modal-forgot-password')" style="font-size: 0.8rem; color: var(--accent-emerald); text-decoration: underline; cursor: pointer;">
+                                🔑 पासवर्ड भूल गए? / बदलें
+                            </a>
+                        </div>
+
+                        <button type="button" onclick="loginAsTenantDirect(event)" class="btn btn-pulse-green btn-block" style="padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i data-lucide="log-in"></i> <span>Tenant Login (किराएदार लॉगिन)</span>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Hostel Categories & Rent Rates Section -->
+            <div style="margin-top: 3rem; margin-bottom: 4rem;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading);">रूम श्रेणियां एवं दरें (Room Categories)</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">अनिल लॉज में उपलब्ध कमरों की दरें व सुविधाएं</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto;">
+                    <!-- Single Room Card -->
+                    <div class="card" style="background: #ffffff; border: 2px solid rgba(16, 185, 129, 0.4); border-radius: var(--radius-lg); padding: 1.8rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06);">
+                        <div style="position: absolute; top: 12px; right: 12px;" class="badge badge-success">सिंगल ऑक्यूपेंसी</div>
+                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">सिंगल रूम (Single Room)</h3>
+                        <h2 style="font-size: 2.2rem; font-weight: 800; color: #059669; margin-bottom: 1rem;" id="landing-single-rent">₹2,700 <span style="font-size: 1rem; color: #475569; font-weight: 500;">/ महीना</span></h2>
+                        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0; font-size: 0.92rem; color: #0f172a; display: flex; flex-direction: column; gap: 10px; text-align: left; background: #f1f5f9; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; font-weight: 600;">
+                            <li style="color: #0f172a;">✓ व्यवस्थित एवं क्लीन रूम</li>
+                            <li style="color: #0f172a;">✓ कॉमन बाथरूम</li>
+                            <li style="color: #0f172a;">✓ हाई स्पीड इंटरनेट Available</li>
+                            <li style="color: #0f172a;">✓ शुद्ध शीतल पेयजल व्यवस्था</li>
+                        </ul>
+                    </div>
+
+                    <!-- Double Room Card -->
+                    <div class="card" style="background: #ffffff; border: 2px solid rgba(37, 99, 235, 0.4); border-radius: var(--radius-lg); padding: 1.8rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06);">
+                        <div style="position: absolute; top: 12px; right: 12px;" class="badge badge-info">डबल शेयरिंग</div>
+                        <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">डबल रूम (Double Room)</h3>
+                        <h2 style="font-size: 2.2rem; font-weight: 800; color: #2563eb; margin-bottom: 1rem;" id="landing-double-rent">₹2,900 <span style="font-size: 1rem; color: #475569; font-weight: 500;">/ महीना</span></h2>
+                        <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0; font-size: 0.92rem; color: #0f172a; display: flex; flex-direction: column; gap: 10px; text-align: left; background: #f1f5f9; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0; font-weight: 600;">
+                            <li style="color: #0f172a;">✓ व्यवस्थित एवं क्लीन रूम</li>
+                            <li style="color: #0f172a;">✓ कॉमन बाथरूम</li>
+                            <li style="color: #0f172a;">✓ हाई स्पीड इंटरनेट Available</li>
+                            <li style="color: #0f172a;">✓ शुद्ध शीतल पेयजल व्यवस्था</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer style="background: rgba(255, 255, 255, 0.9); border-top: 1px solid rgba(0,0,0,0.08); padding: 2rem 1.5rem; text-align: center;">
+            <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary);">अनिल लॉज (Anil Lodge)</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">देव प्रयागम कॉलोनी, झलवा, प्रयागराज डिवीजन, प्रयागराज, उत्तर प्रदेश 211015, इंडिया</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">मकान मालिक: अनिल कुमार (+91 9621022039)</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal: Forgot Password & Reset PIN -->
+    <div class="modal-backdrop" id="modal-forgot-password" style="z-index: 1000;">
+        <div class="modal-dialog" style="max-width: 480px; background: #ffffff; border: 1px solid rgba(0,0,0,0.12); border-radius: 16px; color: #0f172a; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(0,0,0,0.08); padding: 1.2rem;">
+                <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--accent-emerald); margin: 0; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="key-round"></i> पासवर्ड रीसेट एवं रिकवरी (Forgot Password)
+                </h3>
+                <button class="btn-close" onclick="closeModal('modal-forgot-password')" style="background: none; border: none; color: #0f172a; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem;">
+                <div style="display: flex; gap: 8px; margin-bottom: 1.2rem; background: rgba(0,0,0,0.03); padding: 4px; border-radius: 8px;">
+                    <button type="button" class="btn tab-active-btn" id="forgot-tab-owner" onclick="switchForgotTab('owner')" style="flex: 1; padding: 8px; font-size: 0.85rem; font-weight: 700;">मालिक पासवर्ड रीसेट</button>
+                    <button type="button" class="btn btn-filter" id="forgot-tab-tenant" onclick="switchForgotTab('tenant')" style="flex: 1; padding: 8px; font-size: 0.85rem; font-weight: 700;">किराएदार पासवर्ड रीसेट</button>
+                </div>
+
+                <!-- Owner Reset Form -->
+                <form id="form-forgot-owner" onsubmit="handleForgotOwnerSubmit(event)">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px; color: #0f172a;">पंजीकृत मालिक मोबाइल नंबर *</label>
+                        <input type="tel" class="form-control" id="forgot-owner-phone" placeholder="उदा. 9621022039" value="9621022039" required style="padding: 10px; font-size: 0.9rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px; color: #0f172a;">नया पासवर्ड / पिन बनाएं *</label>
+                        <input type="password" class="form-control" id="forgot-owner-newpass" placeholder="नया पासवर्ड लिखें" required style="padding: 10px; font-size: 0.9rem;">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="font-weight: 700; padding: 10px;">
+                        <i data-lucide="check-circle"></i> <span>मालिक पासवर्ड रीसेट करें</span>
+                    </button>
+                </form>
+
+                <!-- Tenant Reset Form -->
+                <form id="form-forgot-tenant" style="display: none;" onsubmit="handleForgotTenantSubmit(event)">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px; color: #0f172a;">कमरा नंबर या पंजीकृत नाम *</label>
+                        <input type="text" class="form-control" id="forgot-tenant-room" placeholder="उदा. 104 या मदन लाल" value="104" required style="padding: 10px; font-size: 0.9rem;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px; color: #0f172a;">नया पासवर्ड बनाएं *</label>
+                        <input type="password" class="form-control" id="forgot-tenant-newpass" placeholder="नया पासवर्ड लिखें" required style="padding: 10px; font-size: 0.9rem;">
+                    </div>
+                    <button type="submit" class="btn btn-emerald btn-block" style="font-weight: 700; padding: 10px;">
+                        <i data-lucide="check-circle"></i> <span>किराएदार पासवर्ड रीसेट करें</span>
+                    </button>
+                </form>
+    </div>
+
+    <!-- Modal: Save Credentials Pop-up Confirmation -->
+    <div class="modal-backdrop" id="modal-save-credentials" style="z-index: 1050; display: none;">
+        <div class="modal-dialog" style="max-width: 440px; background: #ffffff; border: 2px solid rgba(59, 130, 246, 0.4); border-radius: 16px; color: #0f172a; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(0,0,0,0.08); padding: 1.2rem; text-align: center;">
+                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--accent-emerald); margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i data-lucide="shield-check" style="width:24px; height:24px;"></i> 💾 पासवर्ड सुरक्षित सेव करें?
+                </h3>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; text-align: center;">
+                <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
+                    क्या आप अगली बार के लिए अपनी <strong>लॉगिन आईडी एवं पासवर्ड</strong> को इस डिवाइस पर सुरक्षित सेव करना चाहते हैं?
+                </p>
+                <div style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: left;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">भूमिका (Role): <strong id="save-modal-role" style="color: #0f172a;">Owner</strong></div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">आईडी / नाम: <strong id="save-modal-id" style="color: var(--accent-blue);">अनिल कुमार</strong></div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">पासवर्ड: <strong id="save-modal-pass" style="color: var(--accent-emerald);">••••••••</strong></div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-emerald" id="btn-save-creds-yes" style="flex: 1; padding: 12px; font-weight: 700; cursor: pointer;">
+                        💾 हाँ, सेव करें
+                    </button>
+                    <button type="button" class="btn btn-outline" id="btn-save-creds-no" style="flex: 1; padding: 12px; font-weight: 700; border-color: rgba(255,255,255,0.2); cursor: pointer;">
+                        ❌ नहीं, अभी नहीं
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

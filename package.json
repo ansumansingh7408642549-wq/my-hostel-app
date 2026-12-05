@@ -1,0 +1,12 @@
+{
+  "name": "hostel-room-management",
+  "version": "2.0.0",
+  "description": "Hostel & Lodge Management System with Offline localStorage + Multi-Device Node.js JSON Database Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anil Lodge - Owner Dashboard</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Lucide Icons (Local offline first with CDN fallback) -->
+    <script src="lucide.min.js"></script>
+    <script>if (!window.lucide) { document.write('<script src="https://unpkg.com/lucide@latest"><\/script>'); }</script>
+</head>
+<body data-page="owner">
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i data-lucide="home"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>अनिल लॉज</h1>
+                    <span>Anil Lodge</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>डैशबोर्ड (Overview)</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="rooms">
+                    <i data-lucide="key-round"></i>
+                    <span>कमरों का नक्शा (Rooms)</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="tenants">
+                    <i data-lucide="users"></i>
+                    <span>किराएदार (Tenants)</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="payments">
+                    <i data-lucide="indian-rupee"></i>
+                    <span>किराया और जमा (Payments)</span>
+                </a>
+                <a href="#" class="menu-item" data-tab="admin">
+                    <i data-lucide="user-cog"></i>
+                    <span>मालिक प्रोफाइल (Admin)</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="owner-quick-info" id="sidebar-owner-btn" style="cursor: pointer; transition: var(--transition); border-radius: var(--radius-md); padding: 0.5rem;">
+                    <div class="owner-avatar" id="sidebar-user-avatar">AK</div>
+                    <div class="owner-meta">
+                        <h4 id="sidebar-user-name">अनिल कुमार</h4>
+                        <p id="sidebar-user-role">मालिक (Owner)</p>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-outline btn-xs btn-block" id="btn-sidebar-logout" onclick="logoutUser()" style="margin-top: 8px; border-color: rgba(239, 68, 68, 0.4); color: #ef4444; cursor: pointer;">
+                    <i data-lucide="log-out" style="width: 14px; height: 14px; pointer-events: none;"></i> <span style="pointer-events: none;">लॉगआउट (Logout)</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h2 id="page-title">डैशबोर्ड (Overview)</h2>
+                    <p id="page-subtitle">अनिल लॉज के कमरों और किराएदारों का प्रबंधन</p>
+                </div>
+                <div class="header-actions">
+                    <div class="current-user-badge" id="sync-mode-badge" style="display: flex; align-items: center; gap: 6px; background: rgba(59, 130, 246, 0.08); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.25); font-size: 0.78rem; font-weight: 600; color: var(--text-primary);" title="डेटाबेस सिंक स्थिति">
+                        <span id="sync-mode-text">💻 लोकल मोड</span>
+                    </div>
+                    <div class="current-user-badge" id="header-user-badge" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem;">
+                        <span class="status-dot green"></span>
+                        <span id="header-user-text">👑 मालिक (Owner Portal)</span>
+                    </div>
+                    <button class="btn btn-secondary" id="btn-quick-payment">
+                        <i data-lucide="plus-circle"></i>
+                        <span>किराया जमा करें</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-add-tenant-shortcut">
+                        <i data-lucide="user-plus"></i>
+                        <span>नया किराएदार जोड़ें</span>
+                    </button>
+                    <a href="index.html" class="btn btn-outline btn-sm" id="btn-owner-back" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-color: rgba(255,255,255,0.2); color: var(--text-primary);">
+                        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+                        <span>⬅️ मुख्य पेज (Home)</span>
+                    </a>
+                    <button class="btn btn-danger btn-sm" id="btn-header-logout" onclick="logoutUser()" style="cursor: pointer;" title="लॉगआउट करें">
+                        <i data-lucide="log-out" style="pointer-events: none;"></i>
+                        <span style="pointer-events: none;">लॉगआउट</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab Panels -->
+            <div class="tab-panels-container">
+                
+                <!-- Panel 1: Overview Dashboard -->
+                <section class="tab-panel active" id="panel-overview">
+
+                    <!-- Hostel Building 3D Cylinder Gallery Section -->
+                    <div class="card gallery-3d-card">
+                        <div class="gallery-3d-title">हॉस्टल गैलरी 3D</div>
+                        
+                        <div class="gallery-3d-stage-wrapper">
+                            <div class="gallery-3d-stage" id="gallery-3d-stage">
+                                <div class="gallery-3d-grid-floor"></div>
+                                <div class="gallery-3d-ring" id="gallery-3d-ring"></div>
+                                
+                                <button type="button" class="nav-3d-btn prev" id="btn-3d-prev" title="Previous Slide">&#10094;</button>
+                                <button type="button" class="nav-3d-btn next" id="btn-3d-next" title="Next Slide">&#10095;</button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-gallery-3d-control" id="btn-gallery-3d-manage" title="फोटो प्रबंधित करें">
+                            <i data-lucide="plus"></i>
+                        </button>
+
+                        <div class="gallery-3d-controls-bar" id="gallery-3d-controls-bar">
+                            <div class="gallery-3d-counter" id="gallery-3d-counter">
+                                तस्वीर: <span id="gallery-3d-current-num">0</span> / <span id="gallery-3d-total-num">0</span>
+                            </div>
+                            
+                            <div class="gallery-3d-mid-controls">
+                                <button type="button" class="btn-3d-play-pause" id="btn-3d-play-pause" title="स्लाइडशो चालू/बंद करें">
+                                    <i data-lucide="pause" id="icon-3d-play-pause"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="gallery-3d-actions">
+                                <button type="button" class="btn btn-emerald btn-xs" id="btn-3d-add" title="नई फोटो जोड़ें">
+                                    <i data-lucide="plus-circle" style="width:14px; height:14px;"></i>
+                                    <span>फोटो जोड़ें</span>
+                                </button>
+                                <button type="button" class="btn btn-outline btn-xs" id="btn-3d-replace" title="सक्रिय फोटो बदलें (Replace)">
+                                    <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i>
+                                    <span>बदलें (Replace)</span>
+                                </button>
+                                <button type="button" class="btn btn-danger btn-xs" id="btn-3d-delete" title="सक्रिय फोटो हटाएं (Delete)">
+                                    <i data-lucide="trash-2" style="width:14px; height:14px;"></i>
+                                    <span>हटाएं (Delete)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <input type="file" id="gallery-3d-upload-input" accept="image/*" style="display: none;">
+                        <input type="file" id="gallery-3d-replace-input" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Stats Cards Horizontal Scrollable Wrapper -->
+                    <div class="stats-scroll-wrapper">
+                        <button type="button" class="stats-scroll-btn prev" id="stats-scroll-prev" title="बाईं ओर स्क्रॉल करें">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <div class="stats-grid" id="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon icon-blue">
+                                    <i data-lucide="door-closed"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">कुल कमरे</span>
+                                    <h3 class="stat-value" id="stat-total-rooms">50</h3>
+                                    <span class="stat-subtext">बिल्डिंग क्षमता</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon icon-red">
+                                    <i data-lucide="user-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">व्यस्त कमरे (Occupied)</span>
+                                    <h3 class="stat-value" id="stat-occupied-rooms">0</h3>
+                                    <span class="stat-subtext" id="stat-occupancy-rate">0% व्यस्तता</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon icon-green">
+                                    <i data-lucide="circle-dot"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">खाली कमरे (Vacant)</span>
+                                    <h3 class="stat-value" id="stat-vacant-rooms">50</h3>
+                                    <span class="stat-subtext">किराए के लिए तैयार</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon icon-purple">
+                                    <i data-lucide="wallet"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">कुल जमा (Security Deposit)</span>
+                                    <h3 class="stat-value" id="stat-total-deposit">₹0</h3>
+                                    <span class="stat-subtext">सुरक्षित जमा राशि</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon icon-emerald">
+                                    <i data-lucide="trending-up"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">इस महीने का किराया</span>
+                                    <h3 class="stat-value" id="stat-collected-rent">₹0</h3>
+                                    <span class="stat-subtext" id="stat-pending-rent">बाकी किराया: ₹0</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon icon-amber">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">कुल किराएदार</span>
+                                    <h3 class="stat-value" id="stat-total-tenants">0</h3>
+                                    <span class="stat-subtext">सक्रिय किराएदार</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="stats-scroll-btn next" id="stats-scroll-next" title="दाईं ओर स्क्रॉल करें">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Layout Preview & Room Types Config -->
+                    <div class="dashboard-details-grid">
+                        <div class="card occupancy-summary-card">
+                            <div class="card-header">
+                                <h3>कमरों का स्टेटस (Occupancy Layout)</h3>
+                                <div class="status-legends">
+                                    <span class="legend"><span class="bullet vacant"></span>खाली</span>
+                                    <span class="legend"><span class="bullet occupied"></span>व्यस्त</span>
+                                    <span class="legend"><span class="bullet maintenance"></span>सफाई/रखरखाव</span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="mini-grid-preview" id="mini-grid-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="card rent-rates-card">
+                            <div class="card-header">
+                                <h3>रूम रेंट दरें (Room Categories)</h3>
+                                <span class="badge badge-info">संपादित करने योग्य</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="room-type-list">
+                                    <div class="room-type-item">
+                                        <div class="type-badge badge-single">सिंगल रूम (Single Room)</div>
+                                        <div class="type-rent" id="rate-display-single">₹2,700 / महीना</div>
+                                        <p class="type-desc">सिंगल बेड, अटैच्ड वॉशरूम, हवादार</p>
+                                    </div>
+                                    <div class="room-type-item">
+                                        <div class="type-badge badge-double">डबल रूम (Double Room)</div>
+                                        <div class="type-rent" id="rate-display-double">₹2,900 / महीना</div>
+                                        <p class="type-desc">दो बेड/साझेदारी, बड़ा रूम, अतिरिक्त सुविधाएं</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Section -->
+                    <div class="card recent-activity-card">
+                        <div class="card-header">
+                            <h3>हाल की गतिविधियां (Recent History)</h3>
+                            <button class="btn btn-text" id="btn-view-all-logs">सभी देखें</button>
+                        </div>
+                        <div class="card-body scrollable-body">
+                            <ul class="activity-list" id="activity-log-list">
+                                <li class="activity-empty">कोई हालिया गतिविधि नहीं है।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel 2: Interactive Room Grid -->
+                <section class="tab-panel" id="panel-rooms">
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label>फ्लोर चुनें (Floor):</label>
+                            <div class="btn-group" id="floor-filter-group">
+                                <button class="btn btn-filter active" data-floor="all">सभी फ्लोर</button>
+                                <button class="btn btn-filter" data-floor="1">1st Floor</button>
+                                <button class="btn btn-filter" data-floor="2">2nd Floor</button>
+                                <button class="btn btn-filter" data-floor="3">3rd Floor</button>
+                                <button class="btn btn-filter" data-floor="4">4th Floor</button>
+                                <button class="btn btn-filter" data-floor="5">5th Floor</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>रूम टाइप (Type):</label>
+                            <select class="form-control select-filter" id="room-type-filter">
+                                <option value="all">सभी प्रकार</option>
+                                <option value="single">सिंगल रूम</option>
+                                <option value="double">डबल रूम</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>स्टेटस (Status):</label>
+                            <select class="form-control select-filter" id="room-status-filter">
+                                <option value="all">सभी स्टेटस</option>
+                                <option value="vacant">खाली (Vacant)</option>
+                                <option value="occupied">व्यस्त (Occupied)</option>
+                                <option value="maintenance">रखरखाव (Maintenance)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="building-layout">
+                        <div class="building-floors" id="building-grid-container"></div>
+                    </div>
+                </section>
+
+                <!-- Panel 3: Tenants Directory -->
+                <section class="tab-panel" id="panel-tenants">
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="tenant-search" placeholder="किराएदार का नाम, कमरा नंबर या मोबाइल नंबर से खोजें...">
+                        </div>
+                        <div class="filter-group">
+                            <label>भुगतान स्थिति:</label>
+                            <select class="form-control" id="tenant-rent-status-filter">
+                                <option value="all">सभी किराएदार</option>
+                                <option value="paid">किराया जमा है (Paid)</option>
+                                <option value="pending">किराया बकाया है (Pending)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>नाम (Name)</th>
+                                        <th>कमरा नंबर</th>
+                                        <th>रूम टाइप</th>
+                                        <th>मोबाइल नंबर</th>
+                                        <th>चेक-इन तिथि</th>
+                                        <th>सुरक्षा जमा</th>
+                                        <th>इस महीने का किराया</th>
+                                        <th>एक्शन (Actions)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tenants-table-body">
+                                    <tr><td colspan="8" class="text-center">कोई किराएदार नहीं मिला।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel 4: Payments & Ledger -->
+                <section class="tab-panel" id="panel-payments">
+                    <div class="dashboard-details-grid">
+                        <div class="card payment-form-card">
+                            <div class="card-header">
+                                <h3>किराया या जमा राशि जमा करें</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="record-payment-form">
+                                    <div class="form-group">
+                                        <label for="pay-room-select">कमरा चुनें (Select Room) *</label>
+                                        <select class="form-control" id="pay-room-select" required>
+                                            <option value="">-- कमरा चुनें --</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pay-tenant-name-display">किराएदार का नाम</label>
+                                        <input type="text" class="form-control" id="pay-tenant-name-display" readonly>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="pay-type">भुगतान का प्रकार *</label>
+                                            <select class="form-control" id="pay-type" required>
+                                                <option value="rent">मासिक किराया (Monthly Rent)</option>
+                                                <option value="deposit">सुरक्षा जमा (Security Deposit)</option>
+                                                <option value="electricity">अन्य/बिजली बिल (Others)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="pay-amount">राशि (Amount - ₹) *</label>
+                                            <input type="number" class="form-control" id="pay-amount" placeholder="₹00.00" min="1" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="pay-method">भुगतान माध्यम *</label>
+                                            <select class="form-control" id="pay-method" required>
+                                                <option value="UPI">UPI (PhonePe, GPay, Paytm)</option>
+                                                <option value="Cash">कैश (Cash)</option>
+                                                <option value="Bank Transfer">बैंक ट्रांसफर (Net Banking)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="pay-date">भुगतान तिथि *</label>
+                                            <input type="date" class="form-control" id="pay-date" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pay-notes">टिप्पणी / विवरण (Remarks)</label>
+                                        <input type="text" class="form-control" id="pay-notes" placeholder="उदा. मई महीने का किराया, रसीद नंबर">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i data-lucide="check"></i>
+                                        <span>भुगतान सेव करें (Save Payment)</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card payment-history-card">
+                            <div class="card-header">
+                                <h3>भुगतान इतिहास (Ledger Accounts)</h3>
+                                <div class="header-actions">
+                                    <button class="btn btn-outline btn-xs" id="btn-export-payments-csv">CSV डाउनलोड करें</button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive">
+                                <table class="data-table small-text">
+                                    <thead>
+                                        <tr>
+                                            <th>तारीख</th>
+                                            <th>कमरा</th>
+                                            <th>किराएदार</th>
+                                            <th>विवरण</th>
+                                            <th>माध्यम</th>
+                                            <th>राशि</th>
+                                            <th>रसीद</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="payments-ledger-body">
+                                        <tr><td colspan="7" class="text-center">कोई रिकॉर्ड नहीं।</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel 5: Admin Config & Backup -->
+                <section class="tab-panel" id="panel-admin">
+                    <div class="dashboard-details-grid">
+                        <div class="card admin-profile-card">
+                            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                                <h3>हॉस्टल व मालिक की प्रोफाइल</h3>
+                                <button type="button" class="btn btn-primary btn-xs" id="btn-edit-admin-info">
+                                    <i data-lucide="edit-3" style="width:14px; height:14px;"></i>
+                                    <span>विवरण बदलें (Edit)</span>
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="admin-profile-header">
+                                    <div class="owner-avatar large">AK</div>
+                                    <div class="admin-info-fields">
+                                        <div class="info-group">
+                                            <span class="label">हॉस्टल/लॉज का नाम:</span>
+                                            <span class="value" id="display-hostel-name">अनिल लॉज (Anil Lodge)</span>
+                                        </div>
+                                        <div class="info-group">
+                                            <span class="label">मकान मालिक का नाम:</span>
+                                            <span class="value" id="display-owner-name">अनिल कुमार (Anil Kumar)</span>
+                                        </div>
+                                        <div class="info-group">
+                                            <span class="label">मोबाइल नंबर / संपर्क:</span>
+                                            <span class="value" id="display-owner-phone">+91 9621022039</span>
+                                        </div>
+                                        <div class="info-group">
+                                            <span class="label">ईमेल आईडी:</span>
+                                            <span class="value" id="display-owner-email">info@anillodge.com</span>
+                                        </div>
+                                        <div class="info-group">
+                                            <span class="label">हॉस्टल का पता:</span>
+                                            <span class="value" id="display-owner-address">देव प्रयागम कॉलोनी, झलवा, प्रयागराज डिवीजन, प्रयागराज, उत्तर प्रदेश 211015, इंडिया</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card system-config-card">
+                            <div class="card-header">
+                                <h3>रूम रेंट सेटिंग्स (Rent Price Settings)</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="rent-config-form">
+                                    <div class="form-group">
+                                        <label for="config-rent-single">सिंगल रूम किराया (Single Room Rent) - ₹/महीना</label>
+                                        <input type="number" class="form-control" id="config-rent-single" min="0" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="config-rent-double">डबल रूम किराया (Double Room Rent) - ₹/महीना</label>
+                                        <input type="number" class="form-control" id="config-rent-double" min="0" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-emerald btn-block" style="margin-bottom: 1.5rem;">
+                                        <i data-lucide="save"></i> <span>किराया दरें अपडेट करें</span>
+                                    </button>
+                                </form>
+
+                                <div class="qr-upload-section" style="margin-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.2rem;">
+                                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; display: block;">पेमेंट बारकोड / QR कोड सेट करें</label>
+                                    <div class="form-group">
+                                        <label for="qr-code-upload" class="btn btn-outline btn-block file-label">
+                                            <i data-lucide="qr-code"></i>
+                                            <span id="qr-upload-text">QR कोड इमेज अपलोड करें</span>
+                                        </label>
+                                        <input type="file" id="qr-code-upload" accept="image/*" style="display:none;">
+                                    </div>
+                                    <div class="text-center" id="admin-qr-preview-container" style="display:none; margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.02); border-radius: var(--radius-md);">
+                                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">अपलोड किया गया बारकोड प्रीव्यू:</p>
+                                        <img id="admin-qr-preview" src="" alt="QR Preview" style="max-height: 120px; border-radius: 4px; border: 2px solid white;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card data-backup-card">
+                            <div class="card-header">
+                                <h3>डाटा बैकअप और मैनेजमेंट (Backup & Reset)</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="description">यह ऐप आपके ब्राउज़र के <strong>localStorage</strong> में डाटा सुरक्षित करता है। डाटा सुरक्षित रखने के लिए समय-समय पर बैकअप डाउनलोड करें।</p>
+                                <div class="backup-actions">
+                                    <button class="btn btn-secondary btn-block" id="btn-export-data">
+                                        <i data-lucide="download"></i>
+                                        <span>बैकअप डाउनलोड करें (Export JSON)</span>
+                                    </button>
+                                    
+                                    <div class="import-wrapper">
+                                        <label for="import-file" class="btn btn-outline btn-block file-label">
+                                            <i data-lucide="upload"></i>
+                                            <span>बैकअप फाइल लोड करें (Import JSON)</span>
+                                        </label>
+                                        <input type="file" id="import-file" accept=".json" style="display:none;">
+                                    </div>
+                                    
+                                    <button class="btn btn-outline btn-block" id="btn-fresh-owner-setup" style="border-color: rgba(37, 99, 235, 0.4); color: var(--accent-blue); font-weight: 700;">
+                                        <i data-lucide="sparkles"></i>
+                                        <span>नए मालिक के लिए फ्रेश सेटअप (Clean Start)</span>
+                                    </button>
+
+                                    <button class="btn btn-danger btn-block" id="btn-reset-app">
+                                        <i data-lucide="trash-2"></i>
+                                        <span>पूरी तरह रीसेट करें (Demo Data Reset)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card: Owner Password Change -->
+                        <div class="card owner-password-card" style="background: #ffffff; border: 1px solid rgba(59, 130, 246, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.06);">
+                            <div class="card-header" style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                                <h3 style="color: var(--accent-blue); display: flex; align-items: center; gap: 8px;">
+                                    <i data-lucide="key-round"></i> मालिक पासवर्ड बदलें (Owner Security PIN)
+                                </h3>
+                            </div>
+                            <div class="card-body" style="padding: 1.5rem;">
+                                <form id="form-owner-change-pass" onsubmit="handleOwnerPassChangeForm(event)">
+                                    <div class="form-group" style="margin-bottom: 1rem;">
+                                        <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">वर्तमान पासवर्ड / पिन (Current Password) *</label>
+                                        <input type="password" class="form-control" id="owner-curr-pass" placeholder="वर्तमान पासवर्ड दर्ज करें (Default: 1234)" required style="padding: 10px 12px;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 1rem;">
+                                        <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">नया पासवर्ड (New Password) *</label>
+                                        <input type="password" class="form-control" id="owner-new-pass" placeholder="नया पासवर्ड दर्ज करें" required style="padding: 10px 12px;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                                        <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">नया पासवर्ड पुनः दर्ज करें (Confirm Password) *</label>
+                                        <input type="password" class="form-control" id="owner-confirm-pass" placeholder="नया पासवर्ड दोबारा लिखें" required style="padding: 10px 12px;">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="font-weight: 700; cursor: pointer;">
+                                        <i data-lucide="shield-check"></i> <span>मालिक पासवर्ड अपडेट करें</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal 1: Add Tenant Modal -->
+    <div class="modal-backdrop" id="modal-add-tenant">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i data-lucide="user-plus"></i> नया किराएदार पंजीकृत करें</h3>
+                <button class="btn-close" onclick="closeModal('modal-add-tenant')">&times;</button>
+            </div>
+            <form id="add-tenant-form">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenant-room-select">कमरा चुनें (Select Room) *</label>
+                            <select class="form-control" id="tenant-room-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenant-name">किराएदार का पूरा नाम *</label>
+                            <input type="text" class="form-control" id="tenant-name" placeholder="उदा. राहुल शर्मा" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenant-phone">मोबाइल नंबर *</label>
+                            <input type="tel" class="form-control" id="tenant-phone" placeholder="उदा. 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenant-emergency-phone">इमरजेंसी मोबाइल नंबर</label>
+                            <input type="tel" class="form-control" id="tenant-emergency-phone" placeholder="माता-पिता/अभिभावक फोन">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenant-aadhaar">आधार नंबर (Aadhaar Card) *</label>
+                            <input type="text" class="form-control" id="tenant-aadhaar" placeholder="12-अंकीय आधार नंबर" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenant-checkin">चेक-इन तिथि (Check-in Date) *</label>
+                            <input type="date" class="form-control" id="tenant-checkin" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenant-deposit">सुरक्षा जमा राशि (Security Deposit - ₹) *</label>
+                            <input type="number" class="form-control" id="tenant-deposit" placeholder="₹00.00" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenant-rent-paid-toggle">क्या पहले महीने का किराया जमा है?</label>
+                            <select class="form-control" id="tenant-rent-paid-toggle">
+                                <option value="true">हाँ, किराया प्राप्त हुआ</option>
+                                <option value="false">नहीं, किराया बकाया है</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tenant-address">स्थायी पता (Permanent Address)</label>
+                        <textarea class="form-control" id="tenant-address" rows="2" placeholder="पूरा घर का पता दर्ज करें..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-tenant')">रद्द करें</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="check"></i> <span>किराएदार जोड़ें</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Room Detail & Management Modal -->
+    <div class="modal-backdrop" id="modal-room-detail">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>
+                    <i data-lucide="door-open"></i>
+                    <span id="detail-room-title">कमरा विवरण</span>
+                </h3>
+                <button class="btn-close" onclick="closeModal('modal-room-detail')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="room-photo-viewer" style="position: relative; margin-bottom: 1.5rem; text-align: center; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(255,255,255,0.05); min-height: 180px; display: flex; align-items: center; justify-content: center;">
+                    <div id="room-photo-stage" style="width: 100%; height: 220px; overflow: hidden; position: relative; cursor: zoom-in;">
+                        <img id="detail-room-main-photo" src="" alt="Room Photo" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s ease;">
+                    </div>
+                    
+                    <button type="button" class="nav-photo-btn prev" id="btn-photo-prev" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: none;">&#10094;</button>
+                    <button type="button" class="nav-photo-btn next" id="btn-photo-next" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: none;">&#10095;</button>
+
+                    <div id="detail-room-photo-placeholder" style="padding: 2rem; color: var(--text-muted); display: none;">
+                        <i data-lucide="image-off" style="width: 40px; height: 40px; opacity: 0.5;"></i>
+                        <p style="margin-top: 8px; font-size: 0.85rem;">इस कमरे की कोई फोटो अपलोड नहीं है।</p>
+                    </div>
+
+                    <div class="photo-controls-overlay" style="position: absolute; bottom: 8px; right: 8px; display: flex; gap: 6px; z-index: 5;">
+                        <label for="room-photo-input" class="btn btn-emerald btn-xs file-label" title="नई फोटो जोड़ें">
+                            <i data-lucide="plus"></i> <span>फोटो जोड़ें</span>
+                        </label>
+                        <input type="file" id="room-photo-input" accept="image/*" style="display:none;">
+                    </div>
+                    
+                    <div id="photo-counter-badge" style="position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.6); padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; color: white; display: none;">
+                        1 / 1
+                    </div>
+                </div>
+
+                <div class="room-meta-badge-group">
+                    <span class="badge" id="detail-room-status-badge">Vacant</span>
+                    <span class="badge badge-info" id="detail-room-type-badge">Single Room</span>
+                    <span class="badge badge-secondary" id="detail-room-floor-badge">1st Floor</span>
+                </div>
+
+                <div id="detail-occupied-section" style="display: none;">
+                    <div class="tenant-profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="detail-tenant-avatar">RS</div>
+                            <div class="profile-title">
+                                <h4 id="detail-tenant-name">राहुल शर्मा</h4>
+                                <p id="detail-tenant-phone">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="profile-details-grid">
+                            <div class="profile-field">
+                                <span class="p-label">इमरजेंसी संपर्क</span>
+                                <span class="p-value" id="detail-tenant-emergency">+91 91234 56789</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="p-label">आधार नंबर</span>
+                                <span class="p-value" id="detail-tenant-aadhaar">1234 5678 9012</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="p-label">चेक-इन दिनांक</span>
+                                <span class="p-value" id="detail-tenant-checkin">01-Jan-2026</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="p-label">मंथली रेंट</span>
+                                <strong class="p-value" id="detail-tenant-rent">₹5,000 / महीना</strong>
+                            </div>
+                            <div class="profile-field">
+                                <span class="p-label">जमा कराई राशि (Deposit)</span>
+                                <strong class="p-value text-green" id="detail-tenant-deposit">₹5,000</strong>
+                            </div>
+                        </div>
+                        <div class="profile-address">
+                            <span class="p-label">स्थायी पता (Address):</span>
+                            <p class="p-value-desc" id="detail-tenant-address">पटना, बिहार</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-section payment-status-section" id="detail-payment-status-box">
+                        <div class="payment-status-info">
+                            <h4>इस महीने का किराया भुगतान</h4>
+                            <div class="payment-status-badge" id="detail-month-rent-status">बकाया है</div>
+                        </div>
+                        <button class="btn btn-emerald btn-sm" id="btn-collect-rent-detail">
+                            <i data-lucide="indian-rupee"></i> <span>किराया दर्ज करें (Collect Rent)</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-actions-bar">
+                        <button class="btn btn-outline" id="btn-edit-tenant-detail">किराएदार जानकारी एडिट करें</button>
+                        <button class="btn btn-danger" id="btn-checkout-tenant">रूम खाली कराएं (Check-out)</button>
+                    </div>
+                </div>
+
+                <div id="detail-vacant-section">
+                    <p class="text-muted text-center py-4">यह कमरा वर्तमान में खाली है। आप इस कमरे में सीधे किराएदार जोड़ सकते हैं।</p>
+                    <div class="text-center">
+                        <button class="btn btn-primary" id="btn-assign-tenant-direct">
+                            <i data-lucide="user-plus"></i>
+                            <span>किराएदार जोड़ें (Assign Tenant)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-room-detail')">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Payment Receipt View & Print Modal -->
+    <div class="modal-backdrop" id="modal-payment-receipt">
+        <div class="modal-dialog" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3><i data-lucide="file-check"></i> आधिकारिक भुगतान रसीद</h3>
+                <button class="btn-close" onclick="closeModal('modal-payment-receipt')">&times;</button>
+            </div>
+            <div class="modal-body printable-area" id="receipt-printable-content">
+                <div class="receipt-header">
+                    <h2 id="receipt-hostel-name">अनिल लॉज (Anil Lodge)</h2>
+                    <p id="receipt-hostel-addr">देव प्रयागम कॉलोनी, झलवा, प्रयागराज, उत्तर प्रदेश 211015</p>
+                    <p id="receipt-hostel-contact">संपर्क: +91 9621022039 | ईमेल: info@anillodge.com</p>
+                </div>
+                <div class="receipt-title-bar">
+                    <span>भुगतान रसीद (RENT RECEIPT)</span>
+                    <span id="receipt-number">#P-1001</span>
+                </div>
+                <div class="receipt-details-table">
+                    <div class="receipt-row">
+                        <span>तारीख (Date):</span>
+                        <strong id="receipt-date">01-08-2026</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>किराएदार का नाम (Tenant):</span>
+                        <strong id="receipt-tenant-name">राहुल शर्मा</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>कमरा नंबर (Room No):</span>
+                        <strong id="receipt-room-no">101</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>भुगतान का प्रकार (Type):</span>
+                        <span id="receipt-type">Monthly Rent</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>भुगतान माध्यम (Method):</span>
+                        <span id="receipt-method">UPI</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>विवरण (Remarks):</span>
+                        <span id="receipt-remarks">मई महीने का किराया</span>
+                    </div>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-amount-block">
+                    <span>प्राप्त राशि (Total Amount Paid)</span>
+                    <h2 id="receipt-amount">₹0.00</h2>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-footer">
+                    <p>भुगतान प्राप्त करने के लिए धन्यवाद!</p>
+                    <p class="signature-line" id="receipt-signature-line">हस्ताक्षर (प्राप्तकर्ता: अनिल कुमार)</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-payment-receipt')">बंद करें</button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i data-lucide="printer"></i> <span>रसीद प्रिंट करें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: 3D Gallery Manager Modal -->
+    <div class="modal-backdrop" id="modal-gallery-3d-manager" style="z-index: 1000;">
+        <div class="modal-dialog" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3><i data-lucide="image"></i> हॉस्टल 3D गैलरी प्रबंधक</h3>
+                <button class="btn-close" onclick="closeModal('modal-gallery-3d-manager')">&times;</button>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; gap: 15px; padding: 1.5rem;">
+                <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 0;">यहाँ से आप 3D गैलरी की तस्वीरें प्रबंधित कर सकते हैं। नई फोटो जोड़ने के लिए नीचे दिए गए कार्ड पर क्लिक करें।</p>
+                <div class="modal-gallery-grid-3d" id="modal-gallery-grid-3d"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-gallery-3d-manager')">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Edit Hostel & Owner Profile (For Customizing / Giving to Another Owner) -->
+    <div class="modal-backdrop" id="modal-edit-admin" style="z-index: 1000;">
+        <div class="modal-dialog" style="max-width: 540px;">
+            <div class="modal-header">
+                <h3><i data-lucide="building-2"></i> हॉस्टल एवं मालिक प्रोफ़ाइल बदलें</h3>
+                <button type="button" class="btn-close" onclick="closeModal('modal-edit-admin')">&times;</button>
+            </div>
+            <form id="edit-admin-form">
+                <div class="modal-body" style="padding: 1.5rem;">
+                    <div class="form-group">
+                        <label for="admin-hostel-name">हॉस्टल / लॉज का नाम (Hostel Name) *</label>
+                        <input type="text" class="form-control" id="admin-hostel-name" placeholder="उदा. श्री राम लॉज (Shri Ram Lodge)" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="admin-owner-name">मकान मालिक का नाम *</label>
+                            <input type="text" class="form-control" id="admin-owner-name" placeholder="उदा. रमेश गुप्ता" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-owner-phone">मोबाइल नंबर *</label>
+                            <input type="text" class="form-control" id="admin-owner-phone" placeholder="उदा. +91 9876543210" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-owner-email">ईमेल आईडी (Email)</label>
+                        <input type="email" class="form-control" id="admin-owner-email" placeholder="owner@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-owner-address">हॉस्टल का पूरा पता (Address) *</label>
+                        <textarea class="form-control" id="admin-owner-address" rows="2" placeholder="पता दर्ज करें..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-admin')">रद्द करें</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="save"></i> <span>प्रोफ़ाइल सेव करें</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

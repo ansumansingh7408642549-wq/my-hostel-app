@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anil Lodge - Tenant Portal (किराएदार पोर्टल)</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Lucide Icons (Local offline first with CDN fallback) -->
+    <script src="lucide.min.js"></script>
+    <script>if (!window.lucide) { document.write('<script src="https://unpkg.com/lucide@latest"><\/script>'); }</script>
+</head>
+<body data-page="tenant">
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="tenant-app-wrapper" style="min-height: 100vh; background-color: var(--bg-primary);">
+        <!-- Top Navbar Header for Tenant Portal -->
+        <header class="tenant-top-nav" style="background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(0,0,0,0.08); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);">
+            <div class="brand-text" style="display: flex; align-items: center; gap: 12px;">
+                <div class="brand-icon" style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--accent-emerald), #059669); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i data-lucide="home"></i>
+                </div>
+                <div>
+                    <h1 style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin: 0;">अनिल लॉज</h1>
+                    <span style="font-size: 0.75rem; color: var(--accent-emerald); font-weight: 600;">किराएदार पोर्टल (Tenant Portal)</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="current-user-badge" id="sync-mode-badge" style="display: flex; align-items: center; gap: 6px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; color: var(--text-primary);">
+                    <span id="sync-mode-text">💻 लोकल मोड</span>
+                </div>
+                <div class="current-user-badge" id="tenant-nav-user-badge" style="display: flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;">
+                    <span class="status-dot green"></span>
+                    <span id="tenant-nav-user-text" style="font-weight: 600; color: var(--text-primary);">🧑‍🎓 किराएदार पोर्टल</span>
+                </div>
+
+                <a href="index.html" class="btn btn-outline btn-sm" id="btn-tenant-back" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-color: rgba(0,0,0,0.15); color: var(--text-primary);">
+                    <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+                    <span>⬅️ मुख्य पेज (Home)</span>
+                </a>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-tenant-logout" onclick="logoutUser()" style="cursor: pointer;" title="लॉगआउट करें">
+                    <i data-lucide="log-out" style="pointer-events: none;"></i>
+                    <span style="pointer-events: none;">लॉगआउट (Logout)</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Tenant Content Area -->
+        <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem;">
+            <!-- Tenant Welcome Banner -->
+            <div class="card tenant-welcome-card" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border-color: rgba(16, 185, 129, 0.35); margin-bottom: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
+                <div class="tenant-welcome-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 18px;">
+                        <div class="owner-avatar" id="tenant-portal-avatar" style="width: 60px; height: 60px; font-size: 1.5rem; background: linear-gradient(135deg, var(--accent-emerald), #059669); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">TS</div>
+                        <div class="tenant-welcome-text">
+                            <h2 id="tenant-portal-welcome-name" style="font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; color: var(--text-primary);">नमस्ते, किराएदार!</h2>
+                            <p id="tenant-portal-room-meta" style="color: var(--text-secondary); font-size: 0.95rem;">कमरा नंबर -- | अनिल लॉज</p>
+                        </div>
+                    </div>
+                    <div class="tenant-rent-status-pill" id="tenant-portal-status-pill">
+                        <span class="badge badge-success" style="font-size: 0.9rem; padding: 8px 16px;">✓ इस महीने का किराया जमा है</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 1: Room Details & Profile -->
+            <div class="dashboard-details-grid" style="margin-bottom: 2rem;">
+                <!-- 3D Room Details Card -->
+                <div class="card tenant-detail-card" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(0,0,0,0.08);">
+                    <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                        <h3 style="color: var(--accent-blue); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="home"></i> मेरे कमरे की जानकारी (My Room Details)
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="owner-info-list">
+                            <div class="info-group">
+                                <span class="label">कमरा नंबर:</span>
+                                <span class="value" id="tp-room-no" style="font-weight: 800; color: var(--accent-blue); font-size: 1.1rem;">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">फ्लोर स्तर:</span>
+                                <span class="value" id="tp-room-floor">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">कमरे की श्रेणी:</span>
+                                <span class="value" id="tp-room-type">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">मासिक किराया दर:</span>
+                                <span class="value" id="tp-room-rent" style="font-weight: 800; color: var(--accent-emerald); font-size: 1.1rem;">₹0 / महीना</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">चेक-इन तिथि:</span>
+                                <span class="value" id="tp-joining-date">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">सुरक्षा जमा राशि:</span>
+                                <span class="value" id="tp-deposit">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Amenities list -->
+                        <div style="margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06);">
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">कमरे की मुख्य सुविधाएं (Amenities):</p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <span class="badge badge-info" style="font-size: 0.72rem;">📶 हाई-स्पीड Wi-Fi</span>
+                                <span class="badge badge-info" style="font-size: 0.72rem;">🛏️ स्टडी डेस्क व बेड</span>
+                                <span class="badge badge-info" style="font-size: 0.72rem;">🚿 अटैच्ड वॉशरूम</span>
+                                <span class="badge badge-info" style="font-size: 0.72rem;">💧 RO ड्रिंकिंग वाटर</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tenant Profile & Contacts -->
+                <div class="card tenant-detail-card" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(0,0,0,0.08);">
+                    <div class="card-header" style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                        <h3 style="color: var(--accent-emerald); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="user-check"></i> मेरी प्रोफाइल व संपर्क (My Profile)
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="owner-info-list">
+                            <div class="info-group">
+                                <span class="label">नाम:</span>
+                                <span class="value" id="tp-tenant-name" style="font-weight: 700;">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">मोबाइल नंबर:</span>
+                                <span class="value" id="tp-tenant-phone">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">इमरजेंसी फोन:</span>
+                                <span class="value" id="tp-tenant-emergency">--</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="label">मकान मालिक संपर्क:</span>
+                                <span class="value">
+                                    <a href="tel:+919621022039" class="btn btn-outline btn-xs" id="tp-call-owner">
+                                        <i data-lucide="phone"></i> कॉल करें (अनिल कुमार)
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Owner Quick Support Card -->
+                        <div style="margin-top: 1.2rem; padding: 1rem; background: rgba(59, 130, 246, 0.08); border-radius: var(--radius-md); border: 1px solid rgba(59, 130, 246, 0.2);">
+                            <h4 style="font-size: 0.88rem; font-weight: 700; color: var(--accent-blue); margin-bottom: 4px;">मालिक की त्वरित सहायता (Hostel Support)</h4>
+                            <p id="tp-support-owner-text" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">कमरा संबंधी किसी भी समस्या या पूछताछ के लिए हॉस्टल प्रबंधक से संपर्क करें।</p>
+                            <a href="https://wa.me/919621022039" target="_blank" id="tp-whatsapp-owner" class="btn btn-emerald btn-xs btn-block" style="justify-content: center;">
+                                <i data-lucide="message-square"></i> WhatsApp पर मैसेज भेजें
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tenant Password Change Card -->
+                <div class="card tenant-detail-card" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(0,0,0,0.08);">
+                    <div class="card-header" style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                        <h3 style="color: var(--accent-emerald); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="lock"></i> किराएदार पासवर्ड बदलें (Change Password)
+                        </h3>
+                    </div>
+                    <div class="card-body" style="padding: 1.5rem;">
+                        <form id="form-tenant-change-pass" onsubmit="handleTenantPassChangeForm(event)">
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">वर्तमान पासवर्ड (Current Password) *</label>
+                                <input type="password" class="form-control" id="tenant-curr-pass" placeholder="वर्तमान पासवर्ड दर्ज करें (Default: 1234)" required style="padding: 10px 12px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1rem;">
+                                <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">नया पासवर्ड (New Password) *</label>
+                                <input type="password" class="form-control" id="tenant-new-pass" placeholder="नया पासवर्ड दर्ज करें" required style="padding: 10px 12px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 1.25rem;">
+                                <label style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-primary);">नया पासवर्ड दोबारा दर्ज करें (Confirm Password) *</label>
+                                <input type="password" class="form-control" id="tenant-confirm-pass" placeholder="नया पासवर्ड पुनः लिखें" required style="padding: 10px 12px;">
+                            </div>
+                            <button type="submit" class="btn btn-emerald" style="font-weight: 700; cursor: pointer;">
+                                <i data-lucide="check-circle"></i> <span>पासवर्ड अपडेट करें</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 2: Payments & Digital Receipts Timeline -->
+            <div class="card tenant-payments-card" style="margin-bottom: 2rem; background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.95)); border: 1px solid rgba(0,0,0,0.08);">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="color: var(--accent-emerald); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="indian-rupee"></i> मेरा किराया एवं भुगतान रसीदें (Payments & Digital Receipts)
+                    </h3>
+                    <button type="button" class="btn btn-emerald btn-sm" id="btn-tp-pay-qr">
+                        <i data-lucide="qr-code"></i> UPI से ऑनलाइन भुगतान करें (Pay via QR)
+                    </button>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>तारीख</th>
+                                <th>भुगतान प्रकार</th>
+                                <th>माध्यम</th>
+                                <th>राशि (₹)</th>
+                                <th>विवरण/रसीद</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tenant-portal-payments-body">
+                            <tr><td colspan="5" class="text-center text-muted">कोई भुगतान रसीद उपलब्ध नहीं है।</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Grid 3: Notice Board & Maintenance Complaint Box -->
+            <div class="dashboard-details-grid">
+                <!-- Notice Board -->
+                <div class="card notice-board-card">
+                    <div class="card-header">
+                        <h3 style="color: var(--accent-blue); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="bell"></i> मालिक की ओर से नोटिस बोर्ड एवं नियम
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="notice-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="notice-item" style="display: flex; gap: 14px; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.05);">
+                                <div class="notice-icon" style="color: var(--accent-blue); font-size: 1.2rem;"><i data-lucide="calendar"></i></div>
+                                <div class="notice-content">
+                                    <h4 style="font-size: 0.95rem; margin-bottom: 4px;">मासिक किराया समय-सीमा</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary);">प्रत्येक माह की 1 से 5 तारीख के बीच किराया जमा करना अनिवार्य है। भुगतान के बाद डिजिटल रसीद डाउनलोड करें।</p>
+                                </div>
+                            </div>
+                            <div class="notice-item" style="display: flex; gap: 14px; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.05);">
+                                <div class="notice-icon" style="color: var(--status-maintenance); font-size: 1.2rem;"><i data-lucide="shield-alert"></i></div>
+                                <div class="notice-content">
+                                    <h4 style="font-size: 0.95rem; margin-bottom: 4px;">मुख्य द्वार का समय</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary);">हॉस्टल गेट रात 10:00 बजे लॉक हो जाता है। देरी होने पर प्रबंधक <span id="tp-notice-owner-name">अनिल कुमार</span> को पूर्व सूचना दें।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maintenance Complaint / Service Request Box -->
+                <div class="card complaint-card">
+                    <div class="card-header">
+                        <h3 style="color: var(--status-maintenance); display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="wrench"></i> कमरा मरम्मत / सुविधा अनुरोध (Support Request)
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="tenant-complaint-form">
+                            <div class="form-group">
+                                <label for="complaint-type">समस्या का प्रकार (Category) *</label>
+                                <select class="form-control" id="complaint-type" required>
+                                    <option value="Plumbing">पानी / वॉशरूम (Plumbing/Tap)</option>
+                                    <option value="Electrical">बिजली / पंखा / लाइट (Electrical)</option>
+                                    <option value="WiFi">इंटरनेट / Wi-Fi इश्यू</option>
+                                    <option value="Cleaning">कमरे / गैलरी की सफाई</option>
+                                    <option value="Other">अन्य सहायता</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="complaint-text">विवरण / मैसेज (Describe Problem) *</label>
+                                <textarea class="form-control" id="complaint-text" rows="3" placeholder="अपनी समस्या का विवरण दर्ज करें..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning btn-block" style="color: #0f172a; font-weight: 700;">
+                                <i data-lucide="send"></i> मालिक को अनुरोध भेजें
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Tenant Footer -->
+            <footer style="background: var(--bg-secondary); border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem 1.5rem; text-align: center; margin-top: 3rem; border-radius: var(--radius-lg);">
+                <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <h3 id="tp-footer-hostel" style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary);">अनिल लॉज (Anil Lodge)</h3>
+                    <p id="tp-footer-address" style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">देव प्रयागम कॉलोनी, झलवा, प्रयागराज डिवीजन, प्रयागराज, उत्तर प्रदेश 211015, इंडिया</p>
+                    <p id="tp-footer-owner" style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">मकान मालिक: अनिल कुमार (+91 9621022039)</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Printable Receipt Modal -->
+    <div class="modal-backdrop" id="modal-payment-receipt">
+        <div class="modal-dialog" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3><i data-lucide="file-check"></i> आधिकारिक भुगतान रसीद</h3>
+                <button class="btn-close" onclick="closeModal('modal-payment-receipt')">&times;</button>
+            </div>
+            <div class="modal-body printable-area" id="receipt-printable-content">
+                <div class="receipt-header">
+                    <h2 id="receipt-hostel-name">अनिल लॉज (Anil Lodge)</h2>
+                    <p id="receipt-hostel-addr">देव प्रयागम कॉलोनी, झलवा, प्रयागराज, उत्तर प्रदेश 211015</p>
+                    <p id="receipt-hostel-contact">संपर्क: +91 9621022039 | ईमेल: info@anillodge.com</p>
+                </div>
+                <div class="receipt-title-bar">
+                    <span>भुगतान रसीद (RENT RECEIPT)</span>
+                    <span id="receipt-number">#P-1001</span>
+                </div>
+                <div class="receipt-details-table">
+                    <div class="receipt-row">
+                        <span>तारीख (Date):</span>
+                        <strong id="receipt-date">01-08-2026</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>किराएदार का नाम (Tenant):</span>
+                        <strong id="receipt-tenant-name">राहुल शर्मा</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>कमरा नंबर (Room No):</span>
+                        <strong id="receipt-room-no">101</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>भुगतान का प्रकार (Type):</span>
+                        <span id="receipt-type">Monthly Rent</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>भुगतान माध्यम (Method):</span>
+                        <span id="receipt-method">UPI</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>विवरण (Remarks):</span>
+                        <span id="receipt-remarks">मई महीने का किराया</span>
+                    </div>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-amount-block">
+                    <span>प्राप्त राशि (Total Amount Paid)</span>
+                    <h2 id="receipt-amount">₹0.00</h2>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-footer">
+                    <p>भुगतान प्राप्त करने के लिए धन्यवाद!</p>
+                    <p class="signature-line" id="receipt-signature-line">हस्ताक्षर (प्राप्तकर्ता: अनिल कुमार)</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-payment-receipt')">बंद करें</button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i data-lucide="printer"></i> <span>रसीद प्रिंट करें</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Tenant UPI QR Payment -->
+    <div class="modal-backdrop" id="modal-tenant-qr" style="z-index: 1020;">
+        <div class="modal-dialog" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3><i data-lucide="qr-code"></i> UPI ऑनलाइन किराया भुगतान</h3>
+                <button type="button" class="btn-close" onclick="closeModal('modal-tenant-qr')">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; text-align: center;">
+                <p id="tp-qr-hostel-title" style="font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 6px;">अनिल लॉज (Anil Lodge)</p>
+                <p id="tp-qr-owner-info" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">मालिक: अनिल कुमार | +91 9621022039</p>
+                <div id="tp-qr-image-wrap" style="background: #f8fafc; border: 2px dashed rgba(37, 99, 235, 0.35); border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem;">
+                    <img id="tp-qr-img" src="" alt="Owner UPI QR Code" style="max-width: 220px; max-height: 220px; border-radius: 8px; display: none; margin: 0 auto;">
+                    <div id="tp-qr-missing" style="color: var(--text-muted); font-size: 0.88rem;">
+                        मालिक ने अभी QR इमेज अपलोड नहीं की है। आप सीधे दिए गए मोबाइल नंबर पर UPI (PhonePe / GPay / Paytm) से भुगतान कर सकते हैं।
+                    </div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">भुगतान करने के बाद मकान मालिक को सूचित करें ताकि आपकी डिजिटल रसीद पोर्टल में अपडेट हो सके।</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-block" onclick="closeModal('modal-tenant-qr')">ठीक है, बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
